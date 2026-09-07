@@ -3,8 +3,8 @@ import { ArrowUp } from "lucide-react";
 
 import { profile } from "@/data/profile";
 
-// keep in sync with the textarea's min-h-[44px] / max-h-32 (128px) classes
-const MIN_HEIGHT = 44;
+// keep in sync with the textarea's min-h-[52px] / max-h-32 (128px) classes
+const MIN_HEIGHT = 52;
 const MAX_HEIGHT = 128;
 
 export function MessageComposer({ onSend, disabled = false, thinking = disabled }) {
@@ -42,7 +42,7 @@ export function MessageComposer({ onSend, disabled = false, thinking = disabled 
   };
 
   return (
-    <div className="border-t border-line bg-surface px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1 sm:px-6">
+    <div className="border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-6">
       <div className={`composer-zone mx-auto w-full max-w-[860px]${thinking ? " is-thinking" : ""}`}>
         {thinking && (
           <span className="composer-thinking" aria-hidden="true">
@@ -54,7 +54,7 @@ export function MessageComposer({ onSend, disabled = false, thinking = disabled 
             event.preventDefault();
             submit();
           }}
-          className="relative z-[1] flex w-full items-center gap-2 rounded-2xl border border-line-strong bg-elevated p-2 shadow-card focus-within:ring-2 focus-within:ring-[var(--ring)]"
+          className="relative z-[1] flex w-full items-center gap-2 rounded-2xl border border-line-strong bg-elevated p-2.5 shadow-card focus-within:ring-2 focus-within:ring-[var(--ring)]"
         >
           <textarea
           ref={textareaRef}
@@ -64,7 +64,7 @@ export function MessageComposer({ onSend, disabled = false, thinking = disabled 
           onKeyDown={onKeyDown}
           placeholder={profile.ui.composerPlaceholder}
           aria-label={profile.ui.composerPlaceholder}
-          className="max-h-32 min-h-[44px] flex-1 resize-none overflow-y-auto bg-transparent px-3 py-2.5 text-[15px] leading-6 text-ink-1 placeholder:text-ink-3 focus:outline-none"
+          className="max-h-32 min-h-[52px] flex-1 resize-none overflow-y-auto bg-transparent px-3 py-3.5 text-[15px] leading-6 text-ink-1 placeholder:text-ink-3 focus:outline-none"
         />
         <button
           type="submit"

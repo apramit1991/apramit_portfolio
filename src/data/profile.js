@@ -52,7 +52,7 @@ export const profile = {
     },
   ],
   ui: {
-    composerPlaceholder: "Ask about my work, process, or experience…",
+    composerPlaceholder: "Ask about my work…",
     sendLabel: "Send message",
     typingLabel: "Apramit is typing a reply",
     resumeButton: "Download resume (PDF)",

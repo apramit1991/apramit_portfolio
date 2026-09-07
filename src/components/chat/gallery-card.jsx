@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 export function GalleryCard({ items }) {
   if (!items?.length) return null;
   return (
-    <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3">
+    <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[420px]:grid-cols-2 sm:grid-cols-3">
       {items.map((item) => (
         <li key={item.src}>
           <figure className="m-0 overflow-hidden rounded-xl border border-line bg-elevated shadow-card">
