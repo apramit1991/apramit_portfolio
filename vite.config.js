@@ -28,8 +28,6 @@ export default defineConfig({
         csFitlyn: path.resolve(__dirname, "case-studies/fitlyn/index.html"),
         csTradeup: path.resolve(__dirname, "case-studies/tradeup/index.html"),
         csVow: path.resolve(__dirname, "case-studies/vow/index.html"),
-        tradeup: path.resolve(__dirname, "tradeup-case-study.html"),
-        fitlyn: path.resolve(__dirname, "case-study/fitlyn/index.html"),
       },
     },
   },

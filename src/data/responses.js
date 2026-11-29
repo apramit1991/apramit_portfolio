@@ -376,7 +376,7 @@ export const keywordRules = [
 
 export const fallback = {
   type: "text",
-  text: "Great question — and one I don't have a scripted answer for yet. This portfolio runs on curated, receipts-backed responses rather than improvised ones. If it's about my work, availability, or background, one of these will get you there — or just email me and ask directly:",
+  text: "That's one I'd rather answer properly than guess at — email me and I'll reply within a day. If it's about my work, availability or background, one of these will get you there now:",
   prompts: [
     { label: "About you", key: "about-me" },
     { label: "All projects", key: "all-projects" },

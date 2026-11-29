@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/tradeup-case-study", "destination": "/case-studies/tradeup", "permanent": true },
+    { "source": "/tradeup-case-study.html", "destination": "/case-studies/tradeup", "permanent": true },
+    { "source": "/case-study/fitlyn/:path*", "destination": "/case-studies/fitlyn", "permanent": true },
+    { "source": "/case-study/logile/:path*", "destination": "/", "permanent": true },
+    { "source": "/case-studies/logile", "destination": "/", "permanent": true },
+    { "source": "/case-study/mobile-checkout/:path*", "destination": "/", "permanent": true }
+  ]
+}
