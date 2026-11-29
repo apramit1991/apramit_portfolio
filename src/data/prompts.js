@@ -40,10 +40,4 @@ export const PROJECT_PROMPTS = {
     { key: "all-projects", label: "Other projects" },
     { key: "contact", label: "Contact Apramit" },
   ],
-  logile: [
-    { key: "logile-approach", label: "Why these decisions?" },
-    { key: "ai-experience", label: "Your AI design POV" },
-    { key: "dashboards", label: "Dashboards & data UX" },
-    { key: "contact", label: "Contact Apramit" },
-  ],
 };

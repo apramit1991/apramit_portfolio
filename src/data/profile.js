@@ -19,11 +19,10 @@ export const profile = {
     bullets: [
       "Lead Product Designer · Bhubaneswar, India · open to senior product roles",
       "11+ years — enterprise SaaS, AI-driven interfaces, data-intensive dashboards",
-      "Domains: fintech, gaming, agri-tech — plus CTV advertising, workforce SaaS and fitness operations",
+      "Domains: fintech, gaming, agri-tech — plus CTV advertising and fitness operations",
       "Shipped at scale: Wave 2 trading app — 1M+ downloads, 4.2/5 Play Store, 150+ brokerages",
       "Fitlyn (Gym ERP): 40% less manual work · 25% more renewals · 4 clients converted to paying customers",
       "VOW Agent (CTV AdTech): AI agent for planning and optimising campaigns · 4 milestones · 16+ journeys · advertiser-controlled autonomy",
-      "Logile Workforce AI: 40%+ auto-resolved · −25% payroll errors · <90s decisions",
       "Specializations: complex workflow simplification · dashboard & analytics UX · AI product experiences · design systems & team alignment",
       "Tools: Figma, Adobe XD, AI workflow tools (Claude Design, ChatGPT, Claude, UX Pilot, Lovable) · front-end background (HTML/CSS/JS)",
       "Certs: Google UX Design Professional (2022) · UXcel Product Designer (2025)",

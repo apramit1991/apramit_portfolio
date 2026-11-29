@@ -56,7 +56,7 @@ export const responseMap = {
     text: "Fitlyn changed how gyms operate day to day: owners got operational clarity and revenue visibility instead of memory and spreadsheets. The clearest signal that it worked — 4 gym clients converted to paying customers.",
     prompts: [
       { label: "Next: Trade Up", key: "tradeup" },
-      { label: "Next: Logile AI", key: "logile" },
+      { label: "Next: VOW Agent", key: "vow" },
       { label: "Why hire you?", key: "why-hire" },
       { label: "Your process", key: "design-process" },
     ],
@@ -82,7 +82,7 @@ export const responseMap = {
     prompts: [
       { label: "Show me the screens", key: "tradeup-screens" },
       { label: "Your overall process", key: "design-process" },
-      { label: "Next: Logile AI", key: "logile" },
+      { label: "Next: VOW Agent", key: "vow" },
     ],
   },
   "tradeup-screens": {
@@ -96,30 +96,9 @@ export const responseMap = {
     text: "Here's the core of the experience — Market, Portfolio, Watchlist, and Rewards. Every screen balances density with readability: enough market context to decide, never so much that it erodes confidence before action.",
     prompts: [
       { label: "How did you approach it?", key: "tradeup-process" },
-      { label: "Next: Logile AI", key: "logile" },
+      { label: "Next: VOW Agent", key: "vow" },
       { label: "Dashboards & data UX", key: "dashboards" },
       { label: "All projects", key: "all-projects" },
-    ],
-  },
-  logile: {
-    type: "case-study",
-    projectIds: ["logile"],
-    text: "At Logile, I redesigned shift changes from request processing into risk-ranked, AI-assisted workforce decisions for retail managers, hourly associates, and payroll teams. Shift changes sit at the intersection of coverage, cost, compliance, and fairness — so I treated it as a product strategy problem, not a screens problem.",
-    prompts: [
-      { label: "How did you approach it?", key: "logile-approach" },
-      { label: "Your AI design POV", key: "ai-experience" },
-      { label: "Dashboards & data UX", key: "dashboards" },
-      { label: "All projects", key: "all-projects" },
-    ],
-  },
-  "logile-approach": {
-    type: "text",
-    text: "I mapped the full workflow — Request → Review → Approve → Execute → Reconcile — prioritized risks, and defined clear automation boundaries. The solution: a risk-ranked manager inbox, inline decision signals, an explainable audit trail, and alternative paths. My rule: AI is the decision-support layer, not a decorative feature — every recommendation ships with its rationale.",
-    prompts: [
-      { label: "Your AI design POV", key: "ai-experience" },
-      { label: "Best project: Fitlyn", key: "best-project" },
-      { label: "Why hire you?", key: "why-hire" },
-      { label: "Contact", key: "contact" },
     ],
   },
   vow: {
@@ -145,20 +124,19 @@ export const responseMap = {
   },
   "all-projects": {
     type: "case-study",
-    projectIds: ["vow", "fitlyn", "tradeup", "logile"],
+    projectIds: ["vow", "fitlyn", "tradeup"],
     compact: true,
-    text: "Four case studies, one through-line: I take operationally messy domains and turn them into action-first products. VOW Agent (AI agent for CTV advertising), Fitlyn (gym operations), Trade Up (retail trading), and Logile (workforce decisions) — each grounded in real workflows, with outcomes reported honestly.",
+    text: "Three case studies, one through-line: I take operationally messy domains and turn them into action-first products. VOW Agent (AI agent for CTV advertising), Fitlyn (gym operations), and Trade Up (retail trading) — each grounded in real workflows, with outcomes reported honestly.",
     prompts: [
       { label: "Which is your best?", key: "best-project" },
       { label: "VOW Agent", key: "vow" },
       { label: "Trade Up", key: "tradeup" },
-      { label: "Logile AI", key: "logile" },
       { label: "Industries you've covered", key: "industries" },
     ],
   },
   industries: {
     type: "text",
-    text: "I've designed across fintech (Wave 2 trading app — 1M+ downloads), gaming (casino systems and real-time operator dashboards at IGT), agri-tech (Farm2Plate at Paramount), workforce SaaS (Logile), fitness operations (Fitlyn), and banking, insurance, and logistics at Birlasoft. The pattern: complex, data-intensive domains where clarity and speed of decision-making are the product.",
+    text: "I've designed across fintech (Wave 2 trading app — 1M+ downloads), gaming (casino systems and real-time operator dashboards at IGT), agri-tech (Farm2Plate at Paramount), CTV advertising (VOW Agent), fitness operations (Fitlyn), and banking, insurance, and logistics at Birlasoft. The pattern: complex, data-intensive domains where clarity and speed of decision-making are the product.",
     prompts: [
       { label: "All projects", key: "all-projects" },
       { label: "Experience timeline", key: "experience-timeline" },
@@ -168,7 +146,7 @@ export const responseMap = {
   },
   "design-process": {
     type: "text",
-    text: "Across every case study I follow the same six-phase pattern: Problem Discovery → UX Strategy → Information Architecture → Prototype & Exploration → Validation & Iteration → Implementation Alignment. That's not a framework I picked up — it's the actual shape of how Fitlyn, Trade Up, and Logile each ran. The constant: start with what users need to act on, validate with real iteration studies, and stay involved through build.",
+    text: "Across every case study I follow the same six-phase pattern: Problem Discovery → UX Strategy → Information Architecture → Prototype & Exploration → Validation & Iteration → Implementation Alignment. That's not a framework I picked up — it's the actual shape of how Fitlyn and Trade Up each ran. The constant: start with what users need to act on, validate with real iteration studies, and stay involved through build.",
     prompts: [
       { label: "Fitlyn research", key: "fitlyn-research" },
       { label: "Trade Up process", key: "tradeup-process" },
@@ -178,9 +156,9 @@ export const responseMap = {
   },
   "ai-experience": {
     type: "text",
-    text: "AI is my strongest differentiator, on both sides of the work. Designing AI products: at Logile, AI is the decision-support layer — auto-suggestions, anomaly flagging, coverage-gap alerts, and recommendations that always show their rationale. Designing with AI: on Fitlyn I ran an AI workflow toolkit (ChatGPT, Claude, UX Pilot, Lovable) and studied where AI accelerates versus where product judgment must lead. My bar: usable, explainable, grounded in real workflow needs.",
+    text: "AI is my strongest differentiator, on both sides of the work. Designing AI products: on VOW Agent, an AI agent for CTV advertising, I made autonomy a setting the advertiser owns — Manual, Auto-undo or Auto-apply — with hard limits, a kill switch, and one change log, so every agent action is visible, explained, attributed and reversible. Designing with AI: on Fitlyn I ran an AI workflow toolkit (ChatGPT, Claude, UX Pilot, Lovable) and studied where AI accelerates versus where product judgment must lead. My bar: usable, explainable, grounded in real workflow needs.",
     prompts: [
-      { label: "Logile case study", key: "logile" },
+      { label: "VOW Agent case study", key: "vow" },
       { label: "Fitlyn case study", key: "best-project" },
       { label: "Your process", key: "design-process" },
       { label: "Why hire you?", key: "why-hire" },
@@ -188,10 +166,10 @@ export const responseMap = {
   },
   dashboards: {
     type: "text",
-    text: "Dashboards are a specialization of mine, and my POV is simple: a dashboard should answer \"what needs action today,\" not just display data. I've applied that on Fitlyn's action-first command center, real-time casino operator dashboards at IGT, Logile's risk-ranked decision inbox, and Trade Up's portfolio views — where readability had to survive real market density.",
+    text: "Dashboards are a specialization of mine, and my POV is simple: a dashboard should answer \"what needs action today,\" not just display data. I've applied that on Fitlyn's action-first command center, real-time casino operator dashboards at IGT, VOW Agent's morning view of what needs attention across live campaigns, and Trade Up's portfolio views — where readability had to survive real market density.",
     prompts: [
       { label: "Fitlyn dashboard screens", key: "fitlyn-screens" },
-      { label: "Logile case study", key: "logile" },
+      { label: "VOW Agent case study", key: "vow" },
       { label: "Trade Up screens", key: "tradeup-screens" },
       { label: "Why hire you?", key: "why-hire" },
     ],
@@ -307,9 +285,9 @@ export const responseMap = {
   },
   failures: {
     type: "text",
-    text: "The honest version of this is about tradeoffs, not disasters. On Logile's workforce AI, my hardest call was where to draw the automation line: auto-resolving more would have been faster, but would have quietly eroded manager trust the first time a bad shift slipped through. I kept AI as a decision-support layer with visible rationale instead of full automation — trading some speed for trust. If I redid it, I'd invest even earlier in the explainability of edge cases, since that's where confidence is won or lost. My rule when speed and trust conflict in a decision-heavy product: protect trust.",
+    text: "The honest version of this is about tradeoffs, not disasters. On VOW Agent, my hardest call was how far the agent should act on its own. Letting it optimise freely would have been faster, but buyers won't hand real budget to an agent they can't see or stop. So autonomy became a setting the advertiser owns — Manual, Auto-undo or Auto-apply — with hard limits, a kill switch and a change log, trading some speed for trust. The cost was more settings to explain, so the agent offers to switch modes in the conversation at the moment it becomes relevant. My rule when speed and trust conflict in a decision-heavy product: protect trust.",
     prompts: [
-      { label: "Logile case study", key: "logile" },
+      { label: "VOW Agent case study", key: "vow" },
       { label: "Your AI design POV", key: "ai-experience" },
       { label: "Your process", key: "design-process" },
       { label: "Why hire you?", key: "why-hire" },
@@ -377,7 +355,6 @@ export const keywordRules = [
   { match: /\bvow\b|\bctv\b|connected.?tv|ad.?tech|advertis|media (plan|buy)|agentic|\bagents?\b/i, responseKey: "vow" },
   { match: /fitlyn|gym|erp/i, responseKey: "best-project" },
   { match: /trade|trading|fintech|stock|invest/i, responseKey: "tradeup" },
-  { match: /logile|shift|workforce|schedul/i, responseKey: "logile" },
   { match: /dashboard|analytic|data.?viz/i, responseKey: "dashboards" },
   { match: /testimonial|reference|recommend/i, responseKey: "testimonials" },
   { match: /cert|credential|award|education|degree/i, responseKey: "credentials" },

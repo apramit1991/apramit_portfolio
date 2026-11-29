@@ -55,25 +55,6 @@ export const projects = [
     image: "/assets/tradeup-case/hero-trade-desk.webp",
     imageAlt: "Trade Up mobile trading app mockup",
   },
-  {
-    id: "logile",
-    title: "Logile Workforce AI",
-    eyebrow: "Workforce SaaS · AI Strategy · Decision Support",
-    subtitle: "Shift changes as risk-ranked decisions",
-    description:
-      "Redesigned shift changes from request processing into risk-ranked, AI-assisted workforce decisions for retail managers, associates, and payroll teams.",
-    tags: ["Workforce SaaS", "AI Strategy", "Decision Support"],
-    metrics: [
-      { value: "40%+", label: "Auto-resolved" },
-      { value: "−25%", label: "Payroll errors" },
-      { value: "<90s", label: "Decisions" },
-    ],
-    url: "/case-studies/logile",
-    ctaLabel: "Read the case study",
-    // Vector-only cover — this project has NO raster screens and NO gallery.
-    image: "/assets/case-qms.svg",
-    imageAlt: "Logile workforce AI case study illustration",
-  },
 ];
 
 export function getProject(id) {
