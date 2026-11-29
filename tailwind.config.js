@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./case-study/fitlyn/index.html", "./src/**/*.{js,jsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     extend: {

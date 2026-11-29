@@ -2,6 +2,24 @@
 // responses.js/prompts.js) and the UI needs zero changes.
 export const projects = [
   {
+    id: "vow",
+    title: "VOW Agent",
+    eyebrow: "CTV AdTech · Agentic AI · B2B SaaS",
+    subtitle: "An AI agent that plans and optimises CTV campaigns",
+    description:
+      "Designed an AI agent that turns a brief into a signed CTV media plan, then optimises live campaigns, with autonomy the advertiser controls and every change logged.",
+    tags: ["CTV AdTech", "Agentic AI", "B2B SaaS"],
+    metrics: [
+      { value: "4", label: "Milestones" },
+      { value: "16+", label: "User journeys" },
+      { value: "3", label: "Autonomy levels" },
+    ],
+    url: "/case-studies/vow",
+    ctaLabel: "Read the case study",
+    image: "/assets/vow/hero.webp",
+    imageAlt: "VOW Agent screens: inventory selection, media plan sign-off and change log",
+  },
+  {
     id: "fitlyn",
     title: "Fitlyn",
     eyebrow: "B2B SaaS · Product UX · AI Workflows",
@@ -36,25 +54,6 @@ export const projects = [
     ctaLabel: "Read the case study",
     image: "/assets/tradeup-case/hero-trade-desk.webp",
     imageAlt: "Trade Up mobile trading app mockup",
-  },
-  {
-    id: "logile",
-    title: "Logile Workforce AI",
-    eyebrow: "Workforce SaaS · AI Strategy · Decision Support",
-    subtitle: "Shift changes as risk-ranked decisions",
-    description:
-      "Redesigned shift changes from request processing into risk-ranked, AI-assisted workforce decisions for retail managers, associates, and payroll teams.",
-    tags: ["Workforce SaaS", "AI Strategy", "Decision Support"],
-    metrics: [
-      { value: "40%+", label: "Auto-resolved" },
-      { value: "−25%", label: "Payroll errors" },
-      { value: "<90s", label: "Decisions" },
-    ],
-    url: "/case-studies/logile",
-    ctaLabel: "Read the case study",
-    // Vector-only cover — this project has NO raster screens and NO gallery.
-    image: "/assets/case-qms.svg",
-    imageAlt: "Logile workforce AI case study illustration",
   },
 ];
 

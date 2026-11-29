@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /classic.html
+
+Sitemap: https://apramit.in/sitemap.xml

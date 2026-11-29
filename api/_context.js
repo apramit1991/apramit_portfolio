@@ -7,7 +7,7 @@ import { projects } from "../src/data/projects.js";
 import { responseMap } from "../src/data/responses.js";
 import { fitlyn } from "../src/data/case-studies/fitlyn.js";
 import { tradeup } from "../src/data/case-studies/tradeup.js";
-import { logile } from "../src/data/case-studies/logile.js";
+import { vow } from "../src/data/case-studies/vow.js";
 
 const caseStudy = (c) =>
   `## ${c.title} — ${c.eyebrow}
@@ -46,7 +46,7 @@ ${profile.testimonials.map((t) => `- ${t.name} (${t.role}): "${t.quote}"`).join(
 ${projects.map((p) => `- ${p.title}: ${p.subtitle} — ${p.description} [${p.tags.join(", ")}]`).join("\n")}
 
 # Case studies
-${[fitlyn, tradeup, logile].map(caseStudy).join("\n\n")}
+${[vow, fitlyn, tradeup].map(caseStudy).join("\n\n")}
 
 # Vetted Q&A facts (curated and verified — safe to draw from)
 ${scriptedFacts}`;

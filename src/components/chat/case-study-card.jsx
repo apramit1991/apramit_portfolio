@@ -7,7 +7,9 @@ import { MetricsRow } from "./metrics-row";
 export function CaseStudyCard({ project, compact = false }) {
   if (!project) return null;
   return (
-    <article className="grid overflow-hidden rounded-2xl border border-line bg-elevated shadow-card md:grid-cols-[1.1fr_0.9fr]">
+    // minmax(0,…) stops the image's min-content width from crushing the copy;
+    // lg–xl stacks because the 300px sidebar leaves the card only ~490px.
+    <article className="grid overflow-hidden rounded-2xl border border-line bg-elevated shadow-card md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-cols-1 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div className={cn("flex flex-col items-start gap-3", compact ? "p-5" : "p-6 md:p-7")}>
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-ink">
           {compact ? project.eyebrow : "Featured case study"}
@@ -45,7 +47,7 @@ export function CaseStudyCard({ project, compact = false }) {
       </div>
       {/* subtle navy/purple gradient stage behind the mockup (per spec) */}
       {/* aspect-[4/3] reserves the box before the image decodes to avoid CLS */}
-      <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-[#eef0f8] to-[#e4e7f2] p-4 max-md:order-first md:p-6 dark:from-[#101b30] dark:to-[#0c1526]">
+      <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-[#eef0f8] to-[#e4e7f2] p-4 max-md:order-first lg:max-xl:order-first lg:max-xl:aspect-[16/9] md:p-6 dark:from-[#101b30] dark:to-[#0c1526]">
         <img
           src={encodeURI(project.image)}
           alt={project.imageAlt}
