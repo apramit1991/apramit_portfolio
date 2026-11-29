@@ -1,4 +1,5 @@
-// VOW Agent — agentic CTV media buying. No live product metrics exist yet, so
+// VOW Agent — agentic CTV media buying. In beta testing, launch scheduled for
+// June 2027. No live product metrics exist yet, so
 // the numbers below are scope numbers (what was designed and handed off), and
 // anything forward-looking is labelled as a target. Client brands in the
 // screens are demo data from the prototype.
@@ -21,12 +22,13 @@ export const vow = {
   valueProp:
     "An AI agent that plans, launches and optimises CTV campaigns, designed so media buyers can always see, trust and control what it does.",
   summary:
-    "VOW lets brands buy connected-TV advertising across Prime Video, Twitch and other streaming publishers. Over four milestones I designed VOW Agent: a chat-first assistant that turns a brief into a media plan, takes it through credit check and signed authorisation, then watches live campaigns and fixes pacing problems — first with the advertiser's approval, then on its own within limits the advertiser sets.",
+    "VOW lets brands buy connected-TV advertising across Prime Video, Twitch and other streaming publishers. Over four milestones I designed VOW Agent: a chat-first assistant that turns a brief into a media plan, takes it through credit check and signed authorisation, then watches live campaigns and fixes pacing problems — first with the advertiser's approval, then on its own within limits the advertiser sets. It's in beta testing now, with launch scheduled for June 2027.",
   metadata: {
     role: "Product Designer (Calyxio for VOW)",
     platform: "Web app",
     industry: "CTV advertising",
     duration: "8 Aug – 11 Dec 2026",
+    status: "In beta testing · launch scheduled for June 2027",
     responsibilities: [
       "End-to-end UX across four milestones, from planning to autonomous optimisation",
       "Agent interaction model: chat with a live side panel and reusable widgets",
@@ -45,6 +47,7 @@ export const vow = {
     ],
     impact: [
       "4 milestones and 16+ user journeys designed and handed off to front-end",
+      "In beta testing now; launch scheduled for June 2027",
       "0 new widgets needed for M4, which kept build scope flat",
       "Stakeholder decisions on optimiser scope, inventory and spend authorisation built into the final design",
     ],
@@ -452,11 +455,11 @@ export const vow = {
       id: "impact",
       number: "08",
       label: "Impact",
-      title: "What shipped, and how it will be measured",
+      title: "Where it stands, and how it will be measured",
       blocks: [
         {
           type: "text",
-          body: "VOW Agent is being built by the front-end team from these journeys, so there is no live usage data yet, and I have not invented any. The impact so far is in scope, clarity and decisions made.",
+          body: "VOW Agent was built from these journeys and is now in beta testing, with launch scheduled for June 2027. There is no live usage data yet, and I have not invented any. The impact so far is in scope, clarity and decisions made.",
         },
         {
           type: "outcomes",

@@ -7,7 +7,7 @@ import { profile } from "@/data/profile";
 const MIN_HEIGHT = 52;
 const MAX_HEIGHT = 128;
 
-export function MessageComposer({ onSend, disabled = false, thinking = disabled }) {
+export function MessageComposer({ onSend, disabled = false }) {
   const [value, setValue] = useState("");
   const textareaRef = useRef(null);
   const canSend = value.trim().length > 0 && !disabled;
@@ -43,12 +43,7 @@ export function MessageComposer({ onSend, disabled = false, thinking = disabled 
 
   return (
     <div className="border-t border-line bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-6">
-      <div className={`composer-zone mx-auto w-full max-w-[860px]${thinking ? " is-thinking" : ""}`}>
-        {thinking && (
-          <span className="composer-thinking" aria-hidden="true">
-            Thinking<span className="composer-dots" />
-          </span>
-        )}
+      <div className="mx-auto w-full max-w-[860px] py-2">
         <form
           onSubmit={(event) => {
             event.preventDefault();

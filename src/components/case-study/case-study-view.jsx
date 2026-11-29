@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Download, Mail, Zap } from "lucide-react";
+import { Download, Zap } from "lucide-react";
 
 import { getNextCaseStudy } from "@/data/case-studies";
 import { PROJECT_PROMPTS } from "@/data/prompts";
 import { profile } from "@/data/profile";
+import { EmailMenu, WhatsAppLink } from "@/components/chat/contact-actions";
 import { AskDrawer } from "./ask-drawer";
 import { BlockRenderer } from "./blocks";
 import { CaseStudyHeader } from "./case-study-header";
 import { CaseStudyHero } from "./case-study-hero";
-import { ConversationRail } from "./conversation-rail";
 import { EndCta } from "./end-cta";
 import { SectionNav } from "./section-nav";
 
@@ -88,13 +88,8 @@ function RecruiterSummaryCard({ rs }) {
             <Download className="h-4 w-4" aria-hidden="true" />
             Download resume
           </a>
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink-1 transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-elevated"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Contact
-          </a>
+          <EmailMenu className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink-1 transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-elevated" />
+          <WhatsAppLink className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink-1 transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-elevated" />
         </div>
       </div>
     </div>
@@ -144,11 +139,25 @@ export function CaseStudyView({ slug, data, chat, theme, onToggleTheme, onBack, 
   // honor a deep-linked #hash on entry
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id && data?.sections.some((s) => s.id === id)) {
-      requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
-      });
-    }
+    if (!id || !data?.sections.some((s) => s.id === id)) return undefined;
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+    requestAnimationFrame(jump);
+    // ponytail: figures above the section don't reserve their height, so the
+    // page grows as they load and pushes the section down. Re-jump on growth
+    // for 3s unless the reader scrolls. Real fix: intrinsic sizes on figures.
+    const ro = new ResizeObserver(jump);
+    ro.observe(document.body);
+    const events = ["wheel", "touchstart", "keydown"];
+    const stop = () => {
+      ro.disconnect();
+      events.forEach((e) => window.removeEventListener(e, stop));
+    };
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    const t = setTimeout(stop, 3000);
+    return () => {
+      clearTimeout(t);
+      stop();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -186,7 +195,6 @@ export function CaseStudyView({ slug, data, chat, theme, onToggleTheme, onBack, 
       />
 
       <div className="mx-auto flex w-full max-w-[1600px]">
-        <ConversationRail data={data} chat={chat} prompts={prompts} onPrompt={handlePrompt} />
         <SectionNav
           sections={data.sections}
           activeId={activeId}

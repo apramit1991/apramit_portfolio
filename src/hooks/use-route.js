@@ -7,7 +7,7 @@ import { track } from "@/lib/analytics";
 // Deep links work on static hosting because a real HTML entry exists at
 // case-studies/{slug}/index.html — this hook only handles in-app moves.
 export function parseRoute(path = window.location.pathname) {
-  const m = path.match(/^\/case-studies\/([\w-]+)\/?$/);
+  const m = path.split("#")[0].match(/^\/case-studies\/([\w-]+)\/?$/);
   return m ? { view: "case-study", slug: m[1] } : { view: "home" };
 }
 

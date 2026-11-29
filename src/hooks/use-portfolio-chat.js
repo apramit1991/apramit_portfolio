@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useRef } from "react";
 
 import { getResponder } from "@/lib/conversation-engine";
 import { responseMap, fallback } from "@/data/responses";
+import { getProject } from "@/data/projects";
 
 const initialState = {
   messages: [],
@@ -43,11 +44,24 @@ function reducer(state, action) {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function assistantMessage(spec) {
-  return { id: crypto.randomUUID(), role: "assistant", type: spec.type || "text", ...spec };
+  return { id: crypto.randomUUID(), role: "assistant", type: spec.type || "text", at: Date.now(), ...spec };
+}
+
+// Project titles the visitor has seen in this chat, for the handoff message.
+function discussedProjects(messages) {
+  const ids = new Set();
+  for (const m of messages) {
+    (m.projectIds || []).forEach((id) => ids.add(id));
+    const hit = m.source?.href?.match(/^\/case-studies\/([\w-]+)/);
+    if (hit) ids.add(hit[1]);
+  }
+  return [...ids].map((id) => getProject(id)?.title).filter(Boolean).slice(0, 3);
 }
 
 export function usePortfolioChat() {
   const [state, dispatch] = useReducer(reducer, undefined, initState);
+  const messagesRef = useRef(state.messages);
+  messagesRef.current = state.messages;
 
   useEffect(() => {
     try {
@@ -91,7 +105,9 @@ export function usePortfolioChat() {
     const target = reduced ? 800 : Math.min(2200 + clean.split(/\s+/).length * 40, 3000);
     await sleep(Math.max(0, target - (performance.now() - started)));
 
-    dispatch({ type: "RECEIVE", message: assistantMessage(spec) });
+    const handoff =
+      spec.type === "handoff" ? { question: clean, context: discussedProjects(messagesRef.current) } : {};
+    dispatch({ type: "RECEIVE", message: assistantMessage({ ...spec, ...handoff }) });
     busyRef.current = false;
   }, []);
 
