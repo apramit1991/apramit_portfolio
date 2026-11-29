@@ -9,7 +9,6 @@ import { AskDrawer } from "./ask-drawer";
 import { BlockRenderer } from "./blocks";
 import { CaseStudyHeader } from "./case-study-header";
 import { CaseStudyHero } from "./case-study-hero";
-import { ConversationRail } from "./conversation-rail";
 import { EndCta } from "./end-cta";
 import { SectionNav } from "./section-nav";
 
@@ -200,7 +199,6 @@ export function CaseStudyView({ slug, data, chat, theme, onToggleTheme, onBack, 
       />
 
       <div className="mx-auto flex w-full max-w-[1600px]">
-        <ConversationRail data={data} chat={chat} prompts={prompts} onPrompt={handlePrompt} />
         <SectionNav
           sections={data.sections}
           activeId={activeId}

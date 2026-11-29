@@ -1,3 +1,6 @@
+// Rename the agent here; every UI string below follows.
+const AGENT = "Arka";
+
 export const profile = {
   name: "Apramit Pradhan",
   monogram: "AP",
@@ -10,15 +13,15 @@ export const profile = {
   resumeUrl: "/assets/Apramit-Pradhan-Resume.pdf",
   classicUrl: "/classic.html",
   availability: "Open to senior product roles · Replies within 24 hours",
-  // The chat agent. Named after the Sun Temple in Odisha; speaks about Apramit
+  // The chat agent. Arka = Sanskrit "sun" (the -ark of Konark, Odisha); speaks about Apramit
   // in the third person, cites its sources, and hands off what it can't answer.
   agent: {
-    name: "Konark",
+    name: AGENT,
     tagline: "AI guide to Apramit's work",
   },
   greeting: {
     title: "Hi, I'm Apramit.",
-    body: "Lead Product Designer with 11+ years turning complex systems into intuitive, scalable products — AI products, enterprise SaaS, and data-heavy dashboards across fintech, gaming, and agri-tech. Konark, my portfolio guide, answers questions about my work from my case studies. Ask it anything, or start with a prompt below.",
+    body: `Lead Product Designer with 11+ years turning complex systems into intuitive, scalable products — AI products, enterprise SaaS, and data-heavy dashboards across fintech, gaming, and agri-tech. ${AGENT}, my portfolio guide, answers questions about my work from my case studies. Ask it anything, or start with a prompt below.`,
   },
   recruiterSummary: {
     intro: "No fluff — here's the scan-friendly version.",
@@ -58,9 +61,9 @@ export const profile = {
     },
   ],
   ui: {
-    composerPlaceholder: "Ask Konark…",
+    composerPlaceholder: `Ask ${AGENT}…`,
     sendLabel: "Send message",
-    typingLabel: "Konark is looking through the case studies",
+    typingLabel: `${AGENT} is looking through the case studies`,
     resumeButton: "Download resume (PDF)",
     chipGroupLabel: "Suggested follow-up questions",
     promptsHeader: "Try asking",

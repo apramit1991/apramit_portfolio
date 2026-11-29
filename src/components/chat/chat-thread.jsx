@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { profile } from "@/data/profile";
 import { PRIMARY_PROMPTS } from "@/data/prompts";
-import { AgentThinking } from "./konark-mark";
+import { AgentThinking } from "./agent-mark";
 import { ChatMessage } from "./chat-message";
 import { FeaturedWork } from "./featured-work";
 import { PromptChips } from "./suggested-prompts";

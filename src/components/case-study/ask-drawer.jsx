@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
 import { ChatMessage } from "@/components/chat/chat-message";
-import { AgentThinking, KonarkMark } from "@/components/chat/konark-mark";
+import { AgentThinking, AgentMark } from "@/components/chat/agent-mark";
 import { MessageComposer } from "@/components/chat/message-composer";
 import { PromptChips } from "@/components/chat/suggested-prompts";
 import { profile } from "@/data/profile";
@@ -38,7 +38,7 @@ export function AskDrawer({ open, onClose, data, chat, prompts, onPrompt }) {
     >
       <div className="flex h-full flex-col bg-surface font-sans text-ink-1">
         <div className="flex h-14 shrink-0 items-center gap-2 border-b border-line px-4">
-          <KonarkMark className="h-7 w-7" />
+          <AgentMark className="h-7 w-7" />
           <p className="min-w-0 truncate font-display text-[15px] font-semibold">
             Ask {profile.agent.name} about {data.shortTitle}
           </p>

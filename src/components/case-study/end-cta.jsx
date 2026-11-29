@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 
+import { profile } from "@/data/profile";
 import { goTo } from "@/lib/router";
 
 const focusRing =
@@ -19,7 +20,7 @@ export function EndCta({ data, next, onAsk, onBack }) {
           className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-[#0b1626] transition-colors hover:bg-accent-strong ${focusRing}`}
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
-          Ask Konark about this project
+          Ask {profile.agent.name} about this project
         </button>
         <button
           type="button"

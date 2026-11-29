@@ -1,6 +1,6 @@
 // Scripted response map. Every fact here is verified against the live
 // case studies — do not add metrics/claims that aren't in them.
-// Voice: Konark, the AI guide, speaks about Apramit as "he" and only from these facts.
+// Voice: Arka, the AI guide, speaks about Apramit as "he" and only from these facts.
 // Message types: text | case-study | gallery | metrics | resume | contact | recruiter-summary | handoff
 // Optional `source: { label, href }` renders a "From …" chip under the answer.
 
@@ -255,9 +255,9 @@ export const responseMap = {
       { label: "Best project", key: "best-project" },
     ],
   },
-  "konark-about": {
+  "agent-about": {
     type: "text",
-    text: "I'm Konark, an AI guide named after the Sun Temple in Odisha, where Apramit is based. I answer from his case studies and resume, show where each answer comes from, and pass anything I can't answer to him.",
+    text: "I'm Arka, an AI guide. Arka is Sanskrit for \"sun\", the \"ark\" in Konark, Odisha's Sun Temple, near where Apramit is based. I answer from his case studies and resume, show where each answer comes from, and pass anything I can't answer to him.",
     prompts: [
       { label: "About Apramit", key: "about-me" },
       { label: "Best project", key: "best-project" },
@@ -340,7 +340,7 @@ export const responseMap = {
   },
   greeting: {
     type: "text",
-    text: "Hi, I'm Konark, Apramit's portfolio guide. Ask me about his projects, process or experience, or tap a prompt below. In a hurry? Recruiter mode gives you the 90-second version.",
+    text: "Hi, I'm Arka, Apramit's portfolio guide. Ask me about his projects, process or experience, or tap a prompt below. In a hurry? Recruiter mode gives you the 90-second version.",
     prompts: [
       { label: "Best project", key: "best-project" },
       { label: "About Apramit", key: "about-me" },
@@ -396,11 +396,11 @@ export const keywordRules = [
   { match: /all projects|portfolio|everything|other project/i, responseKey: "all-projects" },
   { match: /recruiter|90 sec|summary|tl;?dr/i, responseKey: "recruiter-summary" },
   { match: /best|favou?rite|proud|project|work|case stud/i, responseKey: "best-project" },
-  { match: /konark|are you (a |an )?(bot|ai|real|human)|who am i (talking|speaking) to/i, responseKey: "konark-about" },
+  { match: /\barka\b|are you (a |an )?(bot|ai|real|human)|who am i (talking|speaking) to/i, responseKey: "agent-about" },
   { match: /about|who are you|yourself|bio/i, responseKey: "about-me" },
 ];
 
-// Anything Konark can't answer becomes a handoff card to the real Apramit.
+// Anything the agent can't answer becomes a handoff card to the real Apramit.
 export const fallback = {
   type: "handoff",
   text: "That isn't in his portfolio, so I won't guess. I can pass it to him with the context of this chat.",

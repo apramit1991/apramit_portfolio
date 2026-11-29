@@ -9,7 +9,7 @@ import { Avatar } from "./avatar";
 import { CaseStudyCard } from "./case-study-card";
 import { GalleryCard } from "./gallery-card";
 import { MetricsRow } from "./metrics-row";
-import { AgentLabel, KonarkMark } from "./konark-mark";
+import { AgentLabel, AgentMark } from "./agent-mark";
 import {
   ContactCard,
   RecruiterSummaryCard,
@@ -39,12 +39,12 @@ function SourceChip({ source }) {
   );
 }
 
-// What Konark can't answer goes to the real Apramit, with the chat's context.
+// What the agent can't answer goes to the real Apramit, with the chat's context.
 function HandoffCard({ msg }) {
   const [copied, setCopied] = useState(false);
   const question = msg.question || "a question that isn't covered in your portfolio";
   const seen = msg.context?.length ? `\nI'd looked at ${msg.context.join(" and ")}.` : "";
-  const body = `Hi Apramit,\n\nI asked Konark on your portfolio: "${question}"${seen}`;
+  const body = `Hi Apramit,\n\nI asked ${profile.agent.name} on your portfolio: "${question}"${seen}`;
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
     "Question from your portfolio"
   )}&body=${encodeURIComponent(body)}`;
@@ -137,7 +137,7 @@ function AgentMessage({ msg, anim }) {
   const markState = useMarkState(msg);
   return (
     <motion.div {...anim} className="flex gap-3">
-      <KonarkMark state={markState} className="h-8 w-8" />
+      <AgentMark state={markState} className="h-8 w-8" />
       <div className="min-w-0 flex-1 space-y-3">
         <AgentLabel />
         {msg.text && (
