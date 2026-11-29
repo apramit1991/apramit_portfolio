@@ -13,7 +13,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/apramit-pradhan/",
   resumeUrl: "/assets/Apramit-Pradhan-Resume.pdf",
   classicUrl: "/classic.html",
-  availability: "Open to senior product roles · Replies within 24 hours",
+  availability: "Open to Product Design Manager roles · Replies within 24 hours",
   // The chat agent. Arka = Sanskrit "sun" (the -ark of Konark, Odisha); speaks about Apramit
   // in the third person, cites its sources, and hands off what it can't answer.
   agent: {
@@ -22,17 +22,17 @@ export const profile = {
   },
   greeting: {
     title: "Hi, I'm Apramit.",
-    body: `Lead Product Designer with 11+ years turning complex systems into intuitive, scalable products — AI products, enterprise SaaS, and data-heavy dashboards across fintech, gaming, and agri-tech. ${AGENT}, my portfolio guide, answers questions about my work from my case studies. Ask it anything, or start with a prompt below.`,
+    body: `Lead Product Designer with 12+ years turning complex systems into clear, scalable products across AI, enterprise SaaS and data-heavy dashboards. Ask ${AGENT}, my portfolio guide, anything about my work.`,
   },
   recruiterSummary: {
     intro: "No fluff — here's the scan-friendly version.",
     bullets: [
-      "Lead Product Designer · Bhubaneswar, India · open to senior product roles",
-      "11+ years — enterprise SaaS, AI-driven interfaces, data-intensive dashboards",
+      "Lead Product Designer · Bhubaneswar, India · open to Product Design Manager roles",
+      "12+ years — enterprise SaaS, AI-driven interfaces, data-intensive dashboards",
       "Domains: fintech, gaming, agri-tech — plus CTV advertising and fitness operations",
       "Shipped at scale: Wave 2 trading app — 1M+ downloads, 4.2/5 Play Store, 150+ brokerages",
       "Fitlyn (Gym ERP): 40% less manual work · 25% more renewals · 4 clients converted to paying customers",
-      "VOW Agent (CTV AdTech): AI agent for planning and optimising campaigns · 4 milestones · 16+ journeys · advertiser-controlled autonomy",
+      "VOW Agent (CTV AdTech, in beta, launching June 2027): AI agent for planning and optimising campaigns · 4 milestones · 16+ journeys · advertiser-controlled autonomy",
       "Specializations: complex workflow simplification · dashboard & analytics UX · AI product experiences · design systems & team alignment",
       "Tools: Figma, Adobe XD, AI workflow tools (Claude Design, ChatGPT, Claude, UX Pilot, Lovable) · front-end background (HTML/CSS/JS)",
       "Certs: Google UX Design Professional (2022) · UXcel Product Designer (2025)",

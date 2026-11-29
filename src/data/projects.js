@@ -7,7 +7,7 @@ export const projects = [
     eyebrow: "CTV AdTech · Agentic AI · B2B SaaS",
     subtitle: "An AI agent that plans and optimises CTV campaigns",
     description:
-      "Designed an AI agent that turns a brief into a signed CTV media plan, then optimises live campaigns, with autonomy the advertiser controls and every change logged.",
+      "Designed an AI agent that turns a brief into a signed CTV media plan, then optimises live campaigns, with autonomy the advertiser controls and every change logged. In beta; launching June 2027.",
     tags: ["CTV AdTech", "Agentic AI", "B2B SaaS"],
     metrics: [
       { value: "4", label: "Milestones" },

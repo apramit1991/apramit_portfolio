@@ -111,7 +111,7 @@ export const responseMap = {
   vow: {
     type: "case-study",
     projectIds: ["vow"],
-    text: "VOW Agent is an AI agent for connected-TV advertising. Over four milestones (Aug–Dec 2026) he designed how it turns a brief into a media plan, takes it through credit check and a signed insertion order, then watches live campaigns and fixes pacing problems: first with the buyer's approval, then on its own within limits the advertiser sets. The core problem was trust. Buyers need to see, trust and control an agent that spends real budget.",
+    text: "VOW Agent is an AI agent for connected-TV advertising. Over four milestones (Aug–Dec 2026) he designed how it turns a brief into a media plan, takes it through credit check and a signed insertion order, then watches live campaigns and fixes pacing problems: first with the buyer's approval, then on its own within limits the advertiser sets. The core problem was trust. Buyers need to see, trust and control an agent that spends real budget. It's in beta testing now, with launch scheduled for June 2027.",
     prompts: [
       { label: "How did he approach it?", key: "vow-approach" },
       { label: "His AI design POV", key: "ai-experience" },
@@ -121,7 +121,7 @@ export const responseMap = {
   },
   "vow-approach": {
     type: "text",
-    text: "He paired the chat with a live side panel so the plan or strategy is always visible, built a reusable widget system in M3 so M4 shipped with no new widgets, and made autonomy a setting the advertiser owns (Manual, Auto-undo or Auto-apply) with hard limits and a kill switch. Every change lands in one change log, badged Manual, Recommendation or Automatic, with the approver's name. He designed it mostly in Claude Design as interactive prototypes, so stakeholders reviewed behaviour, not static frames. There's no live usage data yet, so he reports scope rather than invented metrics.",
+    text: "He paired the chat with a live side panel so the plan or strategy is always visible, built a reusable widget system in M3 so M4 shipped with no new widgets, and made autonomy a setting the advertiser owns (Manual, Auto-undo or Auto-apply) with hard limits and a kill switch. Every change lands in one change log, badged Manual, Recommendation or Automatic, with the approver's name. He designed it mostly in Claude Design as interactive prototypes, so stakeholders reviewed behaviour, not static frames. It's still in beta (launch is scheduled for June 2027), so he reports scope rather than invented metrics.",
     source: {"label":"VOW Agent case study · Design decisions","href":"/case-studies/vow#decisions"},
     prompts: [
       { label: "His AI design POV", key: "ai-experience" },
@@ -187,7 +187,7 @@ export const responseMap = {
   "why-hire": {
     type: "metrics",
     metrics: [
-      { value: "11+", label: "Years experience" },
+      { value: "12+", label: "Years experience" },
       { value: "1M+", label: "App downloads" },
       { value: "4.2/5", label: "Play Store rating" },
       { value: "3+", label: "Complex domains" },
@@ -210,7 +210,7 @@ export const responseMap = {
       "Senior Software Engineer · 63 moons (May 2016–Nov 2018) — Wave 2 trading app, 1M+ downloads",
       "Software Engineer · Capgemini (Mar 2014–Apr 2016) — frontend HTML/CSS/JS",
     ],
-    text: "11+ years and six roles, from engineering to design leadership:",
+    text: "12+ years and six roles, from engineering to design leadership:",
     prompts: [
       { label: "Credentials & awards", key: "credentials" },
       { label: "Testimonials", key: "testimonials" },
@@ -239,7 +239,7 @@ export const responseMap = {
   },
   resume: {
     type: "resume",
-    text: "Here's his resume: 11+ years across enterprise SaaS, AI-driven interfaces and data-intensive dashboards. He's open to senior product roles. Grab the PDF below; he usually replies within 24 hours.",
+    text: "Here's his resume: 12+ years across enterprise SaaS, AI-driven interfaces and data-intensive dashboards. He's open to Product Design Manager roles. Grab the PDF below; he usually replies within 24 hours.",
     prompts: [
       { label: "Experience timeline", key: "experience-timeline" },
       { label: "Why hire him?", key: "why-hire" },
@@ -248,7 +248,7 @@ export const responseMap = {
   },
   contact: {
     type: "contact",
-    text: "He's open to senior product roles and usually replies within 24 hours. Email him at pradhan.apramit@gmail.com, message him on WhatsApp, connect on LinkedIn, or grab his resume below.",
+    text: "He's open to Product Design Manager roles and usually replies within 24 hours. Email him at pradhan.apramit@gmail.com, message him on WhatsApp, connect on LinkedIn, or grab his resume below.",
     prompts: [
       { label: "Download resume", key: "resume" },
       { label: "Why hire him?", key: "why-hire" },
@@ -266,7 +266,7 @@ export const responseMap = {
   },
   "about-me": {
     type: "text",
-    text: "Apramit is a Lead Product Designer based in Bhubaneswar, India, with 11+ years across enterprise SaaS, AI-driven interfaces and data-intensive dashboards, in fintech, gaming and agri-tech. His one-liner: he turns complex systems into intuitive, scalable products that improve clarity, speed and decision-making. He specializes in complex workflow simplification, dashboard and analytics UX, AI product experiences, and design systems.",
+    text: "Apramit is a Lead Product Designer based in Bhubaneswar, India, with 12+ years across enterprise SaaS, AI-driven interfaces and data-intensive dashboards, in fintech, gaming and agri-tech. His one-liner: he turns complex systems into intuitive, scalable products that improve clarity, speed and decision-making. He specializes in complex workflow simplification, dashboard and analytics UX, AI product experiences, and design systems.",
     source: {"label":"Apramit's resume","href":"/assets/Apramit-Pradhan-Resume.pdf"},
     prompts: [
       { label: "His process", key: "design-process" },
@@ -287,7 +287,7 @@ export const responseMap = {
   },
   availability: {
     type: "text",
-    text: "He's open to senior product roles and works remote-first from Bhubaneswar, India (IST), and he's collaborated across time zones for years. He's also open to contract or freelance work, not just full-time. His notice period is roughly 60–90 days. The fastest way forward is a quick email; he usually replies within 24 hours.",
+    text: "He's open to Product Design Manager roles and works remote-first from Bhubaneswar, India (IST), and he's collaborated across time zones for years. He's also open to contract or freelance work, not just full-time. His notice period is roughly 60–90 days. The fastest way forward is a quick email; he usually replies within 24 hours.",
     prompts: [
       { label: "Why hire him?", key: "why-hire" },
       { label: "Download resume", key: "resume" },

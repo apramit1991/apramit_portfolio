@@ -16,7 +16,7 @@ export function ResumeCard() {
       </div>
       <div className="min-w-0 flex-1">
         <p className="font-semibold text-ink-1">Apramit Pradhan — Resume</p>
-        <p className="text-sm text-ink-3">PDF · Lead Product Designer · 11+ years</p>
+        <p className="text-sm text-ink-3">PDF · Lead Product Designer · 12+ years</p>
       </div>
       <a href={profile.resumeUrl} download className={goldBtn}>
         <Download className="h-4 w-4" aria-hidden="true" />

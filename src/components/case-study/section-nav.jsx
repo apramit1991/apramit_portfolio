@@ -5,6 +5,7 @@ function MetadataCard({ metadata }) {
   const rows = [
     ["Role", metadata.role],
     ["Duration", metadata.duration],
+    ["Status", metadata.status],
     ["Team", metadata.team],
     ["Platform", metadata.platform],
     ["Industry", metadata.industry],

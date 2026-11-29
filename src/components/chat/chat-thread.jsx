@@ -38,19 +38,17 @@ export function ChatThread({ messages, isTyping, onPrompt, scrollBoxRef, initial
 
   return (
     <div ref={boxRef} className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6">
-      <div className="mx-auto w-full max-w-[860px] py-8">
-        <header className="mb-8">
-          <p className="text-3xl" aria-hidden="true">
-            👋
-          </p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink-1 sm:text-4xl">
+      <div className="mx-auto w-full max-w-[860px] pb-6 pt-3 sm:pt-5">
+        {/* compact on purpose: all three featured projects fit the first screen */}
+        <header className="mb-6">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink-1 sm:text-4xl">
             {profile.greeting.title}
           </h1>
-          <p className="mt-3 max-w-[60ch] text-[15px] leading-7 text-ink-2">
+          <p className="mt-2 max-w-[78ch] text-[14px] leading-6 text-ink-2 sm:text-[15px] sm:leading-7">
             {profile.greeting.body}
           </p>
           <PromptChips
-            className="mt-5"
+            className="mt-3 sm:mt-4"
             items={PRIMARY_PROMPTS}
             onSelect={onPrompt}
             disabled={isTyping}
