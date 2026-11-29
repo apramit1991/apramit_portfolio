@@ -144,11 +144,25 @@ export function CaseStudyView({ slug, data, chat, theme, onToggleTheme, onBack, 
   // honor a deep-linked #hash on entry
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id && data?.sections.some((s) => s.id === id)) {
-      requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
-      });
-    }
+    if (!id || !data?.sections.some((s) => s.id === id)) return undefined;
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+    requestAnimationFrame(jump);
+    // ponytail: figures above the section don't reserve their height, so the
+    // page grows as they load and pushes the section down. Re-jump on growth
+    // for 3s unless the reader scrolls. Real fix: intrinsic sizes on figures.
+    const ro = new ResizeObserver(jump);
+    ro.observe(document.body);
+    const events = ["wheel", "touchstart", "keydown"];
+    const stop = () => {
+      ro.disconnect();
+      events.forEach((e) => window.removeEventListener(e, stop));
+    };
+    events.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    const t = setTimeout(stop, 3000);
+    return () => {
+      clearTimeout(t);
+      stop();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

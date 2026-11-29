@@ -21,7 +21,7 @@ const NAV = [
   { icon: MessageSquarePlus, label: "New conversation", action: "reset" },
   { icon: FolderKanban, label: "Projects", key: "all-projects" },
   { icon: FileText, label: "Resume", key: "resume" },
-  { icon: User, label: "About me", key: "about-me" },
+  { icon: User, label: "About Apramit", key: "about-me" },
   { icon: Mail, label: "Contact", key: "contact" },
 ];
 

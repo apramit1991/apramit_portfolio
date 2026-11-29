@@ -2,27 +2,10 @@ import { useEffect, useRef } from "react";
 
 import { profile } from "@/data/profile";
 import { PRIMARY_PROMPTS } from "@/data/prompts";
-import { Avatar } from "./avatar";
+import { AgentThinking } from "./konark-mark";
 import { ChatMessage } from "./chat-message";
 import { FeaturedWork } from "./featured-work";
 import { PromptChips } from "./suggested-prompts";
-
-function TypingIndicator() {
-  return (
-    <div className="flex items-center gap-3">
-      <Avatar className="h-8 w-8" />
-      <div
-        aria-hidden="true"
-        className="flex items-center gap-1.5 rounded-2xl border border-line bg-elevated px-4 py-3.5"
-      >
-        <span className="typing-dot h-1.5 w-1.5 rounded-full bg-ink-3" />
-        <span className="typing-dot h-1.5 w-1.5 rounded-full bg-ink-3" />
-        <span className="typing-dot h-1.5 w-1.5 rounded-full bg-ink-3" />
-      </div>
-      <span className="sr-only">{profile.ui.typingLabel}</span>
-    </div>
-  );
-}
 
 export function ChatThread({ messages, isTyping, onPrompt, scrollBoxRef, initialScrollTop, erasing = false }) {
   const endRef = useRef(null);
@@ -83,7 +66,7 @@ export function ChatThread({ messages, isTyping, onPrompt, scrollBoxRef, initial
           {messages.map((msg, i) => (
             <ChatMessage key={msg.id} msg={msg} erasing={erasing} index={i} />
           ))}
-          {isTyping && <TypingIndicator />}
+          {isTyping && <AgentThinking />}
         </div>
 
         {followUps?.length > 0 && (

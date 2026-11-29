@@ -1,4 +1,4 @@
-import { Avatar } from "@/components/chat/avatar";
+import { AgentThinking, KonarkMark } from "@/components/chat/konark-mark";
 import { MessageComposer } from "@/components/chat/message-composer";
 import { PromptChips } from "@/components/chat/suggested-prompts";
 import { profile } from "@/data/profile";
@@ -17,14 +17,14 @@ export function ConversationRail({ data, chat, prompts, onPrompt }) {
       className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[300px] shrink-0 flex-col border-r border-line bg-surface-2 xl:flex"
     >
       <div className="flex items-center gap-3 px-5 pb-3 pt-5">
-        <Avatar className="h-9 w-9" />
+        <KonarkMark className="h-9 w-9" />
         <div className="min-w-0">
           <p className="truncate font-display text-[14px] font-semibold text-ink-1">
-            {profile.name}
+            {profile.agent.name}
           </p>
           <p className="flex items-center gap-1.5 font-mono text-[10px] text-ink-3">
             <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-            Online — ask me anything
+            {profile.agent.tagline}
           </p>
         </div>
       </div>
@@ -40,9 +40,7 @@ export function ConversationRail({ data, chat, prompts, onPrompt }) {
             {lastAssistant.text}
           </p>
         )}
-        {chat.isTyping && (
-          <p className="font-mono text-[11px] text-ink-3">{profile.ui.typingLabel}…</p>
-        )}
+        {chat.isTyping && <AgentThinking size="h-6 w-6" />}
 
         <div className="flex items-center gap-3 rounded-xl border border-line bg-elevated p-3">
           <img

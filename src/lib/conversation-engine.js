@@ -51,6 +51,11 @@ export function createHybridResponder(config) {
       if (spec !== fallback) return spec;
       try {
         const answer = await askLLM(input.text);
+        // the prompt tells Gemini to reply HANDOFF when the facts don't cover it
+        if (/^\s*HANDOFF\b/i.test(answer)) {
+          track(`/chat/handoff/${scrub(input.text)}`);
+          return fallback;
+        }
         track(`/chat/llm/${scrub(input.text)}`); // answered by LLM (worth promoting to script)
         return { type: "text", text: answer, prompts: fallback.prompts };
       } catch {
