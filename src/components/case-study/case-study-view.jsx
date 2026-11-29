@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Download, Mail, Zap } from "lucide-react";
+import { Download, Zap } from "lucide-react";
 
 import { getNextCaseStudy } from "@/data/case-studies";
 import { PROJECT_PROMPTS } from "@/data/prompts";
 import { profile } from "@/data/profile";
+import { EmailMenu, WhatsAppLink } from "@/components/chat/contact-actions";
 import { AskDrawer } from "./ask-drawer";
 import { BlockRenderer } from "./blocks";
 import { CaseStudyHeader } from "./case-study-header";
@@ -87,13 +88,8 @@ function RecruiterSummaryCard({ rs }) {
             <Download className="h-4 w-4" aria-hidden="true" />
             Download resume
           </a>
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink-1 transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-elevated"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Contact
-          </a>
+          <EmailMenu className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink-1 transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-elevated" />
+          <WhatsAppLink className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line-strong px-4 py-2.5 text-sm font-semibold text-ink-1 transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-elevated" />
         </div>
       </div>
     </div>

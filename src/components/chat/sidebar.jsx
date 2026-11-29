@@ -4,6 +4,7 @@ import {
   FolderKanban,
   Linkedin,
   Mail,
+  MessageCircle,
   MessageSquarePlus,
   User,
   Zap,
@@ -13,6 +14,7 @@ import { profile } from "@/data/profile";
 import { SIDEBAR_PROMPTS } from "@/data/prompts";
 import { cn } from "@/lib/utils";
 import { Avatar } from "./avatar";
+import { EmailMenu, WhatsAppLink } from "./contact-actions";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
@@ -134,16 +136,25 @@ export function Sidebar({ onPrompt, onReset, recruiterMode, onRecruiterToggle, d
           >
             <Linkedin className="h-4 w-4" aria-hidden="true" />
           </a>
-          <a
-            aria-label="Email Apramit"
-            href={`mailto:${profile.email}`}
+          <WhatsAppLink
+            ariaLabel="WhatsApp Apramit"
+            className={cn(
+              "flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:bg-surface-hover hover:text-ink-1",
+              focusRing
+            )}
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          </WhatsAppLink>
+          <EmailMenu
+            ariaLabel="Email Apramit"
+            placement="up"
             className={cn(
               "flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink-2 transition-colors hover:bg-surface-hover hover:text-ink-1",
               focusRing
             )}
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </EmailMenu>
           <a
             aria-label="Download resume"
             href={profile.resumeUrl}

@@ -248,7 +248,7 @@ export const responseMap = {
   },
   contact: {
     type: "contact",
-    text: "He's open to senior product roles and usually replies within 24 hours. Email him at pradhan.apramit@gmail.com, connect on LinkedIn, or grab his resume below.",
+    text: "He's open to senior product roles and usually replies within 24 hours. Email him at pradhan.apramit@gmail.com, message him on WhatsApp, connect on LinkedIn, or grab his resume below.",
     prompts: [
       { label: "Download resume", key: "resume" },
       { label: "Why hire him?", key: "why-hire" },

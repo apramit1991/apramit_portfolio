@@ -1,6 +1,7 @@
-import { Download, FileText, Linkedin, Mail, Zap } from "lucide-react";
+import { Download, FileText, Linkedin, Zap } from "lucide-react";
 
 import { profile } from "@/data/profile";
+import { EmailMenu, WhatsAppLink } from "./contact-actions";
 
 const goldBtn =
   "inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-[#0b1626] transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-elevated";
@@ -31,10 +32,8 @@ export function ContactCard() {
       <p className="font-semibold text-ink-1">{profile.name}</p>
       <p className="mt-0.5 text-sm text-ink-3">{profile.availability}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <a href={`mailto:${profile.email}`} className={goldBtn}>
-          <Mail className="h-4 w-4" aria-hidden="true" />
-          Email Apramit
-        </a>
+        <EmailMenu className={goldBtn} />
+        <WhatsAppLink className={outlineBtn} />
         <a href={profile.linkedin} target="_blank" rel="noreferrer" className={outlineBtn}>
           <Linkedin className="h-4 w-4" aria-hidden="true" />
           LinkedIn

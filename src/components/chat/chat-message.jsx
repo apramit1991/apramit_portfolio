@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Copy } from "lucide-react";
 
 import { getProject } from "@/data/projects";
 import { profile } from "@/data/profile";
@@ -10,6 +10,7 @@ import { CaseStudyCard } from "./case-study-card";
 import { GalleryCard } from "./gallery-card";
 import { MetricsRow } from "./metrics-row";
 import { AgentLabel, AgentMark } from "./agent-mark";
+import { EmailMenu, WhatsAppLink } from "./contact-actions";
 import {
   ContactCard,
   RecruiterSummaryCard,
@@ -45,9 +46,6 @@ function HandoffCard({ msg }) {
   const question = msg.question || "a question that isn't covered in your portfolio";
   const seen = msg.context?.length ? `\nI'd looked at ${msg.context.join(" and ")}.` : "";
   const body = `Hi Apramit,\n\nI asked ${profile.agent.name} on your portfolio: "${question}"${seen}`;
-  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
-    "Question from your portfolio"
-  )}&body=${encodeURIComponent(body)}`;
 
   const copy = async () => {
     try {
@@ -67,15 +65,12 @@ function HandoffCard({ msg }) {
           <p className="text-[12px] text-ink-3">Replies within 24 hours</p>
         </div>
       </div>
-      <p className="select-all font-mono text-[12px] text-ink-2">To: {profile.email}</p>
       <blockquote className="m-0 whitespace-pre-wrap rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-[14px] leading-6 text-ink-2">
         {body}
       </blockquote>
       <div className="flex flex-wrap gap-2">
-        <a href={mailto} className={primaryBtn}>
-          <Mail className="h-4 w-4" aria-hidden="true" />
-          Email Apramit
-        </a>
+        <WhatsAppLink text={body} className={primaryBtn} />
+        <EmailMenu subject="Question from your portfolio" body={body} className={secondaryBtn} />
         <button type="button" onClick={copy} className={secondaryBtn}>
           <Copy className="h-4 w-4" aria-hidden="true" />
           {copied ? "Copied" : "Copy message"}

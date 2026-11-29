@@ -9,6 +9,7 @@ export const profile = {
   title: "Lead Product Designer",
   location: "Bhubaneswar, India",
   email: "pradhan.apramit@gmail.com",
+  whatsapp: "918879795095", // wa.me format: country code + number, no "+"
   linkedin: "https://www.linkedin.com/in/apramit-pradhan/",
   resumeUrl: "/assets/Apramit-Pradhan-Resume.pdf",
   classicUrl: "/classic.html",
