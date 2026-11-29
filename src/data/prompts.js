@@ -34,6 +34,12 @@ export const PROJECT_PROMPTS = {
     { key: "industries", label: "Industries you've covered" },
     { key: "design-process", label: "Your overall process" },
   ],
+  vow: [
+    { key: "vow-approach", label: "How did you approach it?" },
+    { key: "ai-experience", label: "Your AI design POV" },
+    { key: "all-projects", label: "Other projects" },
+    { key: "contact", label: "Contact Apramit" },
+  ],
   logile: [
     { key: "logile-approach", label: "Why these decisions?" },
     { key: "ai-experience", label: "Your AI design POV" },

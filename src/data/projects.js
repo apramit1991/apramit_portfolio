@@ -2,6 +2,24 @@
 // responses.js/prompts.js) and the UI needs zero changes.
 export const projects = [
   {
+    id: "vow",
+    title: "VOW Agent",
+    eyebrow: "CTV AdTech · Agentic AI · B2B SaaS",
+    subtitle: "An AI agent that plans and optimises CTV campaigns",
+    description:
+      "Designed an AI agent that turns a brief into a signed CTV media plan, then optimises live campaigns, with autonomy the advertiser controls and every change logged.",
+    tags: ["CTV AdTech", "Agentic AI", "B2B SaaS"],
+    metrics: [
+      { value: "4", label: "Milestones" },
+      { value: "16+", label: "User journeys" },
+      { value: "3", label: "Autonomy levels" },
+    ],
+    url: "/case-studies/vow",
+    ctaLabel: "Read the case study",
+    image: "/assets/vow/hero.webp",
+    imageAlt: "VOW Agent screens: inventory selection, media plan sign-off and change log",
+  },
+  {
     id: "fitlyn",
     title: "Fitlyn",
     eyebrow: "B2B SaaS · Product UX · AI Workflows",

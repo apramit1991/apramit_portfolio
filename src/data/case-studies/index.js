@@ -1,8 +1,9 @@
 import { fitlyn } from "./fitlyn";
 import { tradeup } from "./tradeup";
 import { logile } from "./logile";
+import { vow } from "./vow";
 
-const ALL = [fitlyn, tradeup, logile];
+const ALL = [vow, fitlyn, tradeup, logile];
 
 export const getCaseStudy = (slug) => ALL.find((c) => c.slug === slug) || null;
 

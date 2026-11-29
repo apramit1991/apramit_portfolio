@@ -21,6 +21,31 @@ function ImageFigure({ src, alt, caption }) {
   );
 }
 
+// Muted, inline product walkthrough. preload="none" + poster keeps the
+// page light until the reader chooses to play it.
+function VideoFigure({ src, poster, caption, label: ariaLabel }) {
+  return (
+    <figure className="m-0 overflow-hidden rounded-2xl border border-line bg-elevated shadow-card">
+      <video
+        src={encodeURI(src)}
+        poster={poster ? encodeURI(poster) : undefined}
+        controls
+        muted
+        playsInline
+        loop
+        preload="none"
+        aria-label={ariaLabel || caption}
+        className="block aspect-[4/3] w-full bg-surface-2 object-contain"
+      />
+      {caption && (
+        <figcaption className="px-4 py-3 font-mono text-[11px] leading-5 text-ink-3">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 function Gallery({ items }) {
   return (
     <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
@@ -143,6 +168,8 @@ export function BlockRenderer({ block }) {
       return <p className="max-w-[70ch] text-[16px] leading-8 text-ink-2">{block.body}</p>;
     case "image":
       return <ImageFigure src={block.src} alt={block.alt} caption={block.caption} />;
+    case "video":
+      return <VideoFigure {...block} />;
     case "gallery":
       return <Gallery items={block.items || []} />;
     case "insight":
