@@ -9,6 +9,7 @@ import { CaseStudy } from "./case-study";
 import { Chat } from "./chat";
 import { paintOrb } from "./orb";
 import { BackButton, Cover, OptionPill, plainClick } from "./pieces";
+import { Talk } from "./talk";
 
 // Everything comes out of the orb. One component owns the four screens because
 // each change of screen is a single continuous movement between two of them.
@@ -55,7 +56,7 @@ export class Stage extends Component {
   constructor(props) {
     super(props);
     const { view, pick } = readUrl();
-    this.state = { view, pick, from: null, moving: false, draft: "", auto: false, speaking: null };
+    this.state = { view, pick, from: null, moving: false, draft: "", auto: false, speaking: null, talk: null, seen: false };
     this.t = 7;
     this.timers = [];
     this.lanes = [];
@@ -87,6 +88,7 @@ export class Stage extends Component {
       log: keep("log"),
       form: keep("form"),
       input: keep("input"),
+      film: keep("film"),
     };
     this.cardRefs = STUDIES.map((_, i) => ({
       lane: (el) => (this.lanes[i] = el),
@@ -130,6 +132,7 @@ export class Stage extends Component {
     this.timers.forEach(clearTimeout);
     this.timers = [];
     this.stopSection?.();
+    this.film?.pause();
     this.mq.removeEventListener("change", this.onMotion);
     window.removeEventListener("resize", this.onResize);
     window.removeEventListener("popstate", this.onPop);
@@ -150,7 +153,12 @@ export class Stage extends Component {
     const spare = Math.max(0, h - below - 45 - 451 * s);
     return { x: 0, y: 45 + 215 * s + spare * 0.4 - MID, s, e: 1 };
   }
+  // How wide his face is while he answers; the orb opens into a rim around it.
+  get face() {
+    return Math.round(Math.max(108, Math.min(window.innerWidth <= 760 ? 148 : 176, window.innerHeight * 0.22)));
+  }
   chatSpot(talking = this.props.messages.length > 0) {
+    if (this.state.talk) return { x: 0, y: 20 + this.face / 2 - MID, s: (this.face * 1.16) / 430, e: 2 };
     return talking ? { x: 0, y: -202, s: 0.24, e: 1 } : { x: 0, y: -112, s: 0.5, e: 1 };
   }
   rest(view) {
@@ -165,6 +173,7 @@ export class Stage extends Component {
   size() {
     const { y, s } = this.homeSpot();
     this.root?.style.setProperty("--home-top", `${Math.round(MID + y + 236 * s)}px`);
+    this.root?.style.setProperty("--face", `${this.face}px`);
   }
   settle() {
     Object.assign(this.orb, this.goal, { vx: 0, vy: 0, vs: 0 });
@@ -212,6 +221,7 @@ export class Stage extends Component {
     }
     this.timers.forEach(clearTimeout);
     this.timers = [];
+    this.hush();
     this.pending = () => {
       this.toTop();
       this.goal = this.rest(view);
@@ -229,6 +239,7 @@ export class Stage extends Component {
     if (pressed) this.pressed = pressed;
     const old = this.state.view;
     this.origin = null;
+    this.hush();
     this.go(view);
     const auto = view === "chat" && !this.busy && !this.state.draft.trim() && !this.pitched;
     if (this.mq.matches) {
@@ -246,6 +257,7 @@ export class Stage extends Component {
         else this.leaveCases();
       } else this.enter(view);
     };
+    if (auto) this.warmUp();
     this.setState({ view, from: old, moving: true, auto });
   }
 
@@ -462,6 +474,7 @@ export class Stage extends Component {
 
   openFromChat = (href, art) => {
     if (this.state.moving || this.busy) return;
+    this.hush();
     const [path, section] = href.split("#");
     const pick = STUDIES.findIndex((s) => path.endsWith(`/${s.slug}`));
     if (pick < 0) return;
@@ -638,6 +651,7 @@ export class Stage extends Component {
     if (key) this.asked.add(key);
     this.from = source?.getBoundingClientRect();
     this.setState({ draft: "", auto: false });
+    this.hush();
     this.props.send(clean, key);
   };
 
@@ -661,7 +675,60 @@ export class Stage extends Component {
       return;
     }
     this.speak(last);
+    if (last.type === HIRE_PROMPT.key && !this.state.seen && this.state.view === "chat") this.present();
   }
+
+  /* ---- he answers "Why hire me?" himself ---- */
+
+  // Browsers only allow sound that starts from a click, and the answer comes a few
+  // seconds after it. Starting the film in the click and pausing it at once earns
+  // that permission (its first half second is silent) and begins the download.
+  warmUp() {
+    this.film.muted = false;
+    this.film.play().then(() => this.live || this.film.pause(), () => {});
+  }
+
+  present = () => {
+    const film = this.film;
+    this.live = true;
+    film.muted = false;
+    film.currentTime = 0;
+    film.play().catch((e) => {
+      if (!this.live || e.name === "AbortError") return;
+      film.muted = true; // sound was refused: start silent, with captions
+      film.play().catch(this.hush);
+    });
+  };
+
+  onPlaying = () => {
+    if (!this.live || this.state.talk) return;
+    this.setState({ talk: this.film.muted ? "quiet" : "on", seen: true }, () => {
+      this.goal = this.chatSpot();
+      if (this.mq.matches) this.settle();
+    });
+  };
+
+  onSound = () => {
+    const film = this.film;
+    if (this.state.talk === "quiet") {
+      film.currentTime = 0; // they missed the start
+      this.setState({ talk: "on" });
+    }
+    film.muted = !film.muted;
+  };
+
+  // Ends it, whether he finished, was skipped, or the visitor moved on.
+  hush = () => {
+    if (!this.live) return;
+    this.live = false;
+    this.film?.pause();
+    if (!this.state.talk) return;
+    this.setState({ talk: null }, () => {
+      if (this.state.view !== "chat" || this.state.moving) return;
+      this.goal = this.chatSpot();
+      if (this.mq.matches) this.settle();
+    });
+  };
 
   // The question rises out of the suggestion or the box it came from.
   lift(first) {
@@ -783,12 +850,12 @@ export class Stage extends Component {
   }
 
   render() {
-    const { view, from, moving, pick, draft, auto, speaking } = this.state;
+    const { view, from, moving, pick, draft, auto, speaking, talk, seen } = this.state;
     const { messages, isTyping } = this.props;
     const on = (name) => view === name || (moving && from === name);
     const r = this.refs_;
     return (
-      <main ref={r.root} className="sk-screen">
+      <main ref={r.root} className={`sk-screen ${talk ? "is-live" : ""}`}>
         <div ref={r.box} aria-hidden="true" className="sk-orb">
           <canvas ref={r.glow} className="sk-orb-glow" />
           <canvas ref={r.orb} />
@@ -886,9 +953,12 @@ export class Stage extends Component {
             onAsk={this.ask}
             onBack={() => this.show("home")}
             onOpen={this.openFromChat}
+            film={{ seen, play: !talk && this.present }}
             refs={r}
           />
         )}
+
+        <Talk talk={talk} filmRef={r.film} onPlaying={this.onPlaying} onDone={this.hush} onSound={this.onSound} />
       </main>
     );
   }

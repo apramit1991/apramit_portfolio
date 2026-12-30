@@ -4,6 +4,9 @@ const ICONS = {
   hire: "M3 8h18v11H3zM9 8V5h6v3M3 13h18M12 12v2",
   back: "M15 5l-7 7 7 7",
   send: "M12 19.5V5M5.5 11.5L12 5l6.5 6.5",
+  sound: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11",
+  muted: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5",
+  close: "M6 6l12 12M18 6L6 18",
 };
 
 export function Icon({ name, size = 24, stroke = 2 }) {

@@ -1027,6 +1027,110 @@ img, video {
   }
 }
 
+/* ---- he answers "Why hire me?" himself, inside the orb ---- */
+.sk-talk {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: 50%;
+  width: min(560px, 100% - 40px);
+  translate: -50% 0;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+.sk-talk.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition-duration: 0.5s;
+}
+.sk-talk video {
+  width: var(--face);
+  height: var(--face);
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: 50%;
+  scale: 0.5;
+  -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent);
+  mask-image: radial-gradient(closest-side, #000 80%, transparent);
+  transition: scale 0.6s var(--settle);
+}
+.sk-talk.is-on video {
+  scale: 1;
+}
+.sk-talk button {
+  border: 1px solid var(--white);
+  background: var(--surface);
+  color: var(--accent);
+}
+.sk-talk.is-on button {
+  pointer-events: auto;
+}
+.sk-talk-controls {
+  position: absolute;
+  left: calc(50% + var(--face) / 2 + 20px);
+  top: calc(var(--face) / 2 - 48px);
+  display: grid;
+  gap: 8px;
+}
+.sk-talk-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.sk-talk .sk-talk-unmute {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--face) - 40px);
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border-color: var(--accent);
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* the words go first, before the conversation moves up into their place */
+.sk-talk p {
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.sk-talk.is-on p {
+  opacity: 1;
+}
+.sk-talk-line {
+  min-height: 48px;
+  margin-top: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.sk-talk-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.is-live .is-talking .sk-chat-top {
+  height: calc(var(--face) + 112px);
+}
+.sk-watch {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
 /* ---- tablets: one column of options ---- */
 @media (max-width: 960px) {
   .sk-options {

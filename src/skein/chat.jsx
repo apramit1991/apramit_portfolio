@@ -215,7 +215,7 @@ function Source({ source, onOpen }) {
 }
 
 // `shown` is how many words have been spoken so far; null means the whole answer.
-function Answer({ msg, shown, onOpen }) {
+function Answer({ msg, shown, onOpen, film }) {
   const text = shown == null ? msg.text : (msg.text || "").split(" ").slice(0, shown).join(" ");
   return (
     <div className="sk-answer">
@@ -230,6 +230,11 @@ function Answer({ msg, shown, onOpen }) {
             </ul>
           )}
           <Extra msg={msg} onOpen={onOpen} />
+          {msg.type === "recruiter-summary" && film.play && (
+            <button type="button" className="sk-source sk-watch" onClick={film.play}>
+              {film.seen ? "Watch again" : "Hear it from Apramit"}
+            </button>
+          )}
           {msg.source && <Source source={msg.source} onOpen={onOpen} />}
         </>
       )}
@@ -252,7 +257,7 @@ export function nextQuestions(messages, askedKeys) {
     .slice(0, messages.length ? 3 : 5);
 }
 
-export function Chat({ messages, isTyping, speaking, busy, askedKeys, draft, onDraft, onAsk, onBack, onOpen, refs }) {
+export function Chat({ messages, isTyping, speaking, busy, askedKeys, draft, onDraft, onAsk, onBack, onOpen, film, refs }) {
   const talking = messages.length > 0;
   const chips = busy ? [] : nextQuestions(messages, askedKeys);
   const last = messages[messages.length - 1];
@@ -285,7 +290,7 @@ export function Chat({ messages, isTyping, speaking, busy, askedKeys, draft, onD
                   {m.text}
                 </p>
               ) : (
-                <Answer key={m.id} msg={m} shown={speaking?.id === m.id ? speaking.shown : null} onOpen={onOpen} />
+                <Answer key={m.id} msg={m} shown={speaking?.id === m.id ? speaking.shown : null} onOpen={onOpen} film={film} />
               )
             )}
             {isTyping && <p className="sk-thinking">Thinking</p>}
