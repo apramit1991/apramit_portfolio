@@ -242,6 +242,34 @@ function Answer({ msg, shown, onOpen, film }) {
   );
 }
 
+// What the visitor sees while an answer is on its way. The last line only shows
+// when a live answer takes longer than usual.
+const STAGES = [
+  [0, "Thinking"],
+  [2200, "Putting the answer together"],
+  [6500, "Still working on it"],
+];
+
+function Thinking() {
+  const [stage, setStage] = useState(0);
+  useEffect(() => {
+    const timers = STAGES.slice(1).map(([ms], i) => setTimeout(() => setStage(i + 1), ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+  return (
+    <div className="sk-thinking" aria-hidden="true">
+      <span className="sk-dots">
+        <i />
+        <i />
+        <i />
+      </span>
+      <span key={stage} className="sk-stage">
+        <span>{STAGES[stage][1]}</span>
+      </span>
+    </div>
+  );
+}
+
 // Three next questions the visitor hasn't asked yet (five before they start).
 export function nextQuestions(messages, askedKeys) {
   const last = messages[messages.length - 1];
@@ -293,7 +321,7 @@ export function Chat({ messages, isTyping, speaking, busy, askedKeys, draft, onD
                 <Answer key={m.id} msg={m} shown={speaking?.id === m.id ? speaking.shown : null} onOpen={onOpen} film={film} />
               )
             )}
-            {isTyping && <p className="sk-thinking">Thinking</p>}
+            {isTyping && <Thinking />}
           </div>
         </div>
       )}
@@ -327,7 +355,7 @@ export function Chat({ messages, isTyping, speaking, busy, askedKeys, draft, onD
           </button>
         </form>
         <div aria-live="polite" className="sk-hidden">
-          {!busy && last?.role === "assistant" ? last.text : ""}
+          {isTyping ? "Thinking" : !busy && last?.role === "assistant" ? last.text : ""}
         </div>
       </div>
     </section>

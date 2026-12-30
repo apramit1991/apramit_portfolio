@@ -98,11 +98,11 @@ export function usePortfolioChat() {
     }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // ~2–3s so the composer's "thinking" gradient is visible before the reply
-    // lands (reduced-motion stays short — the morph is frozen for them anyway).
+    // ~4s, long enough to read both thinking lines (see Thinking in chat.jsx)
+    // before the reply lands. Reduced motion stays short: nothing moves for them.
     // Subtract time already spent so a real LLM call (which has its own latency)
-    // isn't double-delayed — scripted answers still get the full morph.
-    const target = reduced ? 800 : Math.min(2200 + clean.split(/\s+/).length * 40, 3000);
+    // isn't double-delayed; scripted answers still get the full wait.
+    const target = reduced ? 800 : Math.min(3600 + clean.split(/\s+/).length * 60, 4400);
     await sleep(Math.max(0, target - (performance.now() - started)));
 
     const handoff =
