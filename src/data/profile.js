@@ -6,7 +6,6 @@ export const profile = {
   monogram: "AP",
   avatar: "/assets/apramit-head-cutout-v2.webp",
   role: "AI Product Designer",
-  title: "Lead Product Designer",
   location: "Bhubaneswar, India",
   email: "pradhan.apramit@gmail.com",
   whatsapp: "918879795095", // wa.me format: country code + number, no "+"
@@ -22,12 +21,12 @@ export const profile = {
   },
   greeting: {
     title: "Hi, I'm Apramit.",
-    body: `Lead Product Designer with 12+ years turning complex systems into clear, scalable products across AI, enterprise SaaS and data-heavy dashboards. Ask ${AGENT}, my portfolio guide, anything about my work.`,
+    body: `AI Product Designer with 12+ years turning complex systems into clear, scalable products across AI, enterprise SaaS and data-heavy dashboards. Ask ${AGENT}, my portfolio guide, anything about my work.`,
   },
   recruiterSummary: {
     intro: "No fluff — here's the scan-friendly version.",
     bullets: [
-      "Lead Product Designer · Bhubaneswar, India · open to Product Design Manager roles",
+      "AI Product Designer · Bhubaneswar, India · open to Product Design Manager roles",
       "12+ years — enterprise SaaS, AI-driven interfaces, data-intensive dashboards",
       "Domains: fintech, gaming, agri-tech — plus CTV advertising and fitness operations",
       "Shipped at scale: Wave 2 trading app — 1M+ downloads, 4.2/5 Play Store, 150+ brokerages",
