@@ -30,7 +30,7 @@ export function buildContext() {
 
 ## Identity
 Name: ${profile.name}
-Role: ${profile.title} (${profile.role})
+Role: ${profile.role}
 Location: ${profile.location} (IST)
 Email: ${profile.email}
 WhatsApp: +${profile.whatsapp} (wa.me/${profile.whatsapp})

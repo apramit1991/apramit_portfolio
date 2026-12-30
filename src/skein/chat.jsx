@@ -4,7 +4,7 @@ import { getCaseStudy } from "@/data/case-studies";
 import { profile } from "@/data/profile";
 import { START_PROMPTS } from "@/data/prompts";
 import { getProject } from "@/data/projects";
-import { BackButton, Cover, Icon, plainClick } from "./pieces";
+import { BackButton, Cover, followLight, Icon, plainClick } from "./pieces";
 
 const q = encodeURIComponent;
 const HELLO = "Hi Apramit,\n\nI found your portfolio and would like to talk.";
@@ -257,7 +257,15 @@ export function Chat({ messages, isTyping, speaking, busy, askedKeys, draft, onD
   const chips = busy ? [] : nextQuestions(messages, askedKeys);
   const last = messages[messages.length - 1];
   return (
-    <section ref={refs.chat} aria-labelledby="chat-title" className={`sk-view sk-chat ${talking ? "is-talking" : ""}`}>
+    <section
+      ref={refs.chat}
+      aria-labelledby="chat-title"
+      className={`sk-view sk-chat ${talking ? "is-talking" : ""}`}
+      onPointerMove={(e) => {
+        const pill = e.target.closest(".sk-chip, .sk-proof, .sk-button, .sk-send");
+        if (pill) followLight(e, pill);
+      }}
+    >
       <BackButton className="sk-say" onClick={onBack} />
       <div aria-hidden="true" className="sk-chat-top" />
       <div className={talking ? "sk-hidden" : "sk-chat-intro sk-say"}>
@@ -310,7 +318,7 @@ export function Chat({ messages, isTyping, speaking, busy, askedKeys, draft, onD
             placeholder="Ask about his work, skills or availability"
           />
           <button type="submit" className="sk-send" aria-label={profile.ui.sendLabel}>
-            <Icon name="send" size={22} stroke={2.2} />
+            <Icon name="send" size={22} />
           </button>
         </form>
         <div aria-live="polite" className="sk-hidden">

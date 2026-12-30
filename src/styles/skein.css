@@ -120,6 +120,11 @@ img, video {
   flex-direction: column;
   align-items: center;
 }
+.sk-home .sk-home-about {
+  left: auto;
+  right: 20px;
+  padding: 0 20px;
+}
 .sk-home-lead {
   margin-top: 10px;
   font-size: 19px;
@@ -374,6 +379,26 @@ img, video {
 }
 .sk-project .sk-back {
   left: 32px;
+}
+.sk-about .sk-project-title {
+  margin-top: 104px;
+}
+.sk-about a:not(.sk-back) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sk-about h3 + p,
+.sk-about figcaption {
+  margin-top: 12px;
+}
+.sk-about blockquote {
+  max-width: 68ch;
+  line-height: 1.7;
+}
+.sk-about figcaption {
+  font-size: 14px;
+  color: var(--ink-soft);
 }
 .sk-project-body {
   max-width: 1080px;
@@ -713,7 +738,6 @@ img, video {
   border: 1px solid var(--white);
   border-radius: 26px;
   background: var(--surface);
-  transition: background-color 0.2s, scale 0.16s;
 }
 .sk-proof .sk-cover {
   flex: none;
@@ -867,13 +891,42 @@ img, video {
   font-size: 14px;
   line-height: 1.4;
   text-align: left;
-  transition: background-color 0.2s, scale 0.16s;
+}
+/* the home pills' light, scaled down: colour rather than white, as these are small */
+.sk-chip,
+.sk-proof,
+.sk-button:not(.sk-button-main) {
+  position: relative;
+  isolation: isolate;
+  transition: box-shadow 0.45s var(--settle), border-color 0.45s, translate 0.45s var(--settle), scale 0.16s;
+}
+.sk-chip::before,
+.sk-proof::before,
+.sk-button:not(.sk-button-main)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.45s;
+  background:
+    radial-gradient(110px 70px at calc(var(--mx, 50%) + 45px) 110%, rgba(252, 164, 236, 0.42), rgba(252, 164, 236, 0) 75%),
+    radial-gradient(120px 70px at calc(var(--mx, 50%) - 40px) -10%, rgba(98, 214, 244, 0.4), rgba(98, 214, 244, 0) 75%),
+    rgba(255, 255, 255, 0.28);
 }
 @media (hover: hover) {
   .sk-chip:hover,
   .sk-proof:hover,
   .sk-button:not(.sk-button-main):hover {
-    background: var(--white);
+    translate: 0 -1px;
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 24px -14px rgba(74, 84, 214, 0.38);
+  }
+  .sk-chip:hover::before,
+  .sk-proof:hover::before,
+  .sk-button:not(.sk-button-main):hover::before {
+    opacity: 1;
   }
 }
 .sk-ask {
@@ -884,10 +937,12 @@ img, video {
   gap: 10px;
   border-radius: 34px;
   background: var(--white);
+  transition: box-shadow 0.45s var(--settle);
 }
+/* a soft halo; the transparent outline only shows in forced-colours mode */
 .sk-ask:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 1px rgba(111, 119, 216, 0.4), 0 0 0 5px rgba(111, 119, 216, 0.12), 0 16px 34px -20px rgba(74, 84, 214, 0.4);
 }
 .sk-ask input {
   flex: 1;
@@ -907,17 +962,69 @@ img, video {
   flex: none;
   width: 52px;
   height: 52px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border: 0;
   border-radius: 50%;
-  background: var(--accent-rest);
-  color: var(--white);
+  background: #eceefd;
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s, scale 0.16s;
+  transition: color 0.3s, box-shadow 0.45s var(--settle), scale 0.3s var(--settle);
+}
+/* quiet until there is something to send, then a bead of accent fills it;
+   the orb's light passes through on hover */
+.sk-send::before,
+.sk-send::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+}
+.sk-send::before {
+  background: radial-gradient(circle at 32% 18%, #5661ee, var(--accent) 58%, #222cbd);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  scale: 0;
+  opacity: 0;
+  transition: scale 0.45s var(--settle), opacity 0.2s;
+}
+.is-ready .sk-send::before {
+  scale: 1;
+  opacity: 1;
+}
+.sk-send::after {
+  opacity: 0;
+  transition: opacity 0.45s;
+  background:
+    radial-gradient(34px 30px at calc(var(--mx, 50%) + 16px) 104%, rgba(252, 164, 236, 0.75), rgba(252, 164, 236, 0) 100%),
+    radial-gradient(34px 30px at calc(var(--mx, 50%) - 16px) -4%, rgba(98, 214, 244, 0.7), rgba(98, 214, 244, 0) 100%);
 }
 .is-ready .sk-send {
-  background: var(--accent);
+  color: var(--white);
+}
+@media (hover: hover) {
+  .sk-send:hover::after {
+    opacity: 1;
+  }
+  .is-ready .sk-send:hover {
+    box-shadow: 0 10px 22px -8px rgba(42, 53, 214, 0.55);
+  }
+  .is-ready .sk-send:hover svg {
+    animation: sk-launch 0.5s var(--settle);
+  }
+}
+@keyframes sk-launch {
+  40% {
+    transform: translateY(-36px);
+    animation-timing-function: step-end;
+  }
+  41% {
+    transform: translateY(36px);
+    animation-timing-function: var(--settle);
+  }
 }
 
 /* ---- tablets: one column of options ---- */
@@ -989,8 +1096,8 @@ img, video {
   /* once a chat is going, next questions scroll sideways and leave room to read */
   .is-talking .sk-chips {
     flex-wrap: nowrap;
-    margin: 0 -20px 16px;
-    padding: 0 20px;
+    margin: -4px -20px 0;
+    padding: 4px 20px 16px; /* room for the hover lift and glow */
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1008,7 +1115,10 @@ img, video {
     animation: none !important;
     transition: none !important;
   }
-  .sk-option:hover {
-    translate: none;
+  .sk-option:hover,
+  .sk-chip:hover,
+  .sk-proof:hover,
+  .sk-button:hover {
+    translate: none !important;
   }
 }

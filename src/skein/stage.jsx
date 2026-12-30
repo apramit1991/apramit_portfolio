@@ -2,6 +2,7 @@ import { Component } from "react";
 
 import { getCaseStudy, getNextCaseStudy } from "@/data/case-studies";
 import { profile } from "@/data/profile";
+import { HIRE_PROMPT } from "@/data/prompts";
 import { projects } from "@/data/projects";
 import { track } from "@/lib/analytics";
 import { CaseStudy } from "./case-study";
@@ -22,7 +23,7 @@ const CASES = { x: 0, y: -164, s: 0.36, e: 1 };
 const DROP = "inset(8% 16.5% round 400px)"; // a cover closed down to a drop
 const BEAD = "inset(0px calc(50% - 34px) round 34px)"; // the question box closed to a bead
 const STRIP = "inset(0px calc(0% - 0px) round 34px)";
-const HOME_TITLE = "Apramit Pradhan | AI Product & UI/UX Designer Portfolio";
+const HOME_TITLE = "Apramit Pradhan | AI Product Designer Portfolio";
 const RECENT = 4000; // an answer newer than this is spoken word by word
 
 const STUDIES = projects.map((p) => getCaseStudy(p.id)).filter(Boolean);
@@ -54,7 +55,7 @@ export class Stage extends Component {
   constructor(props) {
     super(props);
     const { view, pick } = readUrl();
-    this.state = { view, pick, from: null, moving: false, draft: "", speaking: null };
+    this.state = { view, pick, from: null, moving: false, draft: "", auto: false, speaking: null };
     this.t = 7;
     this.timers = [];
     this.lanes = [];
@@ -220,7 +221,7 @@ export class Stage extends Component {
       if (view === "project") this.toSection(hash);
       if (view === "chat") this.follow(true);
     };
-    this.setState({ view, pick, from: null, moving: false });
+    this.setState({ view, pick, from: null, moving: false, ...(this.state.auto && { auto: false, draft: "" }) });
   }
 
   show(view, pressed) {
@@ -229,7 +230,15 @@ export class Stage extends Component {
     const old = this.state.view;
     this.origin = null;
     this.go(view);
-    if (this.mq.matches) return this.jump({ view, pick: this.state.pick });
+    const auto = view === "chat" && !this.busy && !this.state.draft.trim() && !this.pitched;
+    if (this.mq.matches) {
+      this.jump({ view, pick: this.state.pick });
+      if (auto) {
+        this.setState({ auto });
+        this.after(400, this.typeHire);
+      }
+      return;
+    }
     this.pending = () => {
       this.arrive();
       if (view === "home") {
@@ -237,7 +246,7 @@ export class Stage extends Component {
         else this.leaveCases();
       } else this.enter(view);
     };
-    this.setState({ view, from: old, moving: true });
+    this.setState({ view, from: old, moving: true, auto });
   }
 
   // How far cover i is from a point on the orb's axis, at height `from`.
@@ -297,7 +306,10 @@ export class Stage extends Component {
     // 3. what the visitor asked for falls out of it
     if (view === "chat") {
       this.pourChat(mid, 600);
-      this.after(1700, () => this.done("chat"));
+      this.after(1700, () => {
+        this.done("chat");
+        if (this.state.auto) this.after(200, this.typeHire);
+      });
     } else {
       this.pourCases(mid, 600);
       this.after(1920, () => this.done("cases"));
@@ -591,7 +603,33 @@ export class Stage extends Component {
     return this.props.isTyping || !!this.state.speaking;
   }
 
+  get pitched() {
+    return this.props.messages.some((m) => m.type === HIRE_PROMPT.key);
+  }
+
+  // "Why hire me?" types its question into the box and sends it. Editing the box,
+  // asking something else or leaving the chat stops it.
+  typeHire = () => {
+    const { label } = HIRE_PROMPT;
+    let n = 0;
+    const tick = () => {
+      if (!this.state.auto) return;
+      if (this.state.view !== "chat" || this.state.moving) return this.setState({ auto: false, draft: "" });
+      if (n === label.length) return this.ask(label, undefined, this.form);
+      n = this.mq.matches ? label.length : n + 1;
+      this.setState({ draft: label.slice(0, n) });
+      this.after(n === label.length ? 420 : 38, tick);
+    };
+    tick();
+  };
+
   ask = (text, key, source) => {
+    if (this.state.auto && !key) {
+      // also covers a visitor who presses Enter before the typing finishes
+      text = HIRE_PROMPT.label;
+      key = HIRE_PROMPT.key;
+      this.asked.add("why-hire"); // the same question in other words
+    }
     const clean = text.trim();
     if (!clean || this.busy || this.state.moving) {
       this.input?.focus();
@@ -599,7 +637,7 @@ export class Stage extends Component {
     }
     if (key) this.asked.add(key);
     this.from = source?.getBoundingClientRect();
-    this.setState({ draft: "" });
+    this.setState({ draft: "", auto: false });
     this.props.send(clean, key);
   };
 
@@ -661,7 +699,8 @@ export class Stage extends Component {
     tick();
   }
 
-  // Keep the newest words in view unless the reader has scrolled up.
+  // Keep the newest words in view unless the reader has scrolled up, but stop once
+  // the question reaches the top, so a long answer is read from its first line.
   follow(force) {
     const l = this.log;
     if (!l) return;
@@ -672,7 +711,10 @@ export class Stage extends Component {
       // pictures inside an answer load late and make it taller
       l.addEventListener("load", () => this.follow(), true);
     }
-    if (this.stick !== false) l.scrollTop = l.scrollHeight;
+    if (this.stick === false) return;
+    const asked = [...l.querySelectorAll(".sk-question")].pop();
+    const top = asked ? asked.offsetTop - l.firstElementChild.offsetTop - 28 : Infinity; // 28: the faded edge
+    l.scrollTop = Math.min(l.scrollHeight, top);
   }
 
   /* ---- drawing the orb ---- */
@@ -741,7 +783,7 @@ export class Stage extends Component {
   }
 
   render() {
-    const { view, from, moving, pick, draft, speaking } = this.state;
+    const { view, from, moving, pick, draft, auto, speaking } = this.state;
     const { messages, isTyping } = this.props;
     const on = (name) => view === name || (moving && from === name);
     const r = this.refs_;
@@ -775,6 +817,9 @@ export class Stage extends Component {
                 onClick={(e) => this.show("chat", e.currentTarget)}
               />
             </nav>
+            <a href="/about" className="sk-back sk-home-about sk-out">
+              About
+            </a>
           </div>
         )}
 
@@ -834,10 +879,10 @@ export class Stage extends Component {
             messages={messages}
             isTyping={isTyping}
             speaking={speaking}
-            busy={this.busy}
+            busy={this.busy || auto}
             askedKeys={this.asked}
             draft={draft}
-            onDraft={(value) => this.setState({ draft: value })}
+            onDraft={(value) => this.setState({ draft: value, auto: false })}
             onAsk={this.ask}
             onBack={() => this.show("home")}
             onOpen={this.openFromChat}

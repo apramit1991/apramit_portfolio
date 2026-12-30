@@ -3,7 +3,7 @@ const ICONS = {
   download: "M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14",
   hire: "M3 8h18v11H3zM9 8V5h6v3M3 13h18M12 12v2",
   back: "M15 5l-7 7 7 7",
-  send: "M12 19V5M6 11l6-6 6 6",
+  send: "M12 19.5V5M5.5 11.5L12 5l6.5 6.5",
 };
 
 export function Icon({ name, size = 24, stroke = 2 }) {
@@ -25,8 +25,7 @@ export function Icon({ name, size = 24, stroke = 2 }) {
 }
 
 // Lets the light inside a glass pill follow the pointer (see .sk-option in skein.css).
-const followLight = (e) => {
-  const el = e.currentTarget;
+export const followLight = (e, el = e.currentTarget) => {
   const b = el.getBoundingClientRect();
   el.style.setProperty("--mx", `${(((e.clientX - b.left) / b.width) * 100).toFixed(1)}%`);
   el.style.setProperty("--my", `${(((e.clientY - b.top) / b.height) * 100).toFixed(1)}%`);
@@ -34,7 +33,7 @@ const followLight = (e) => {
 
 export function OptionPill({ as: Tag = "button", icon, label, text, innerRef, ...rest }) {
   return (
-    <Tag ref={innerRef} className="sk-option sk-out" onPointerMove={followLight} {...rest}>
+    <Tag ref={innerRef} className="sk-option sk-out" onPointerMove={(e) => followLight(e)} {...rest}>
       <span className="sk-option-icon">
         <Icon name={icon} size={25} stroke={1.7} />
       </span>

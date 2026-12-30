@@ -7,3 +7,6 @@ export const START_PROMPTS = [
   { key: "team-leadership", label: "How does he lead a team?" },
   { key: "availability", label: "When could he start?" },
 ];
+
+// Typed and sent for the visitor when they press "Why hire me?" on the home page.
+export const HIRE_PROMPT = { key: "recruiter-summary", label: "Why should I hire Apramit?" };

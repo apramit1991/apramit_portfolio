@@ -266,7 +266,7 @@ export const responseMap = {
   },
   "about-me": {
     type: "text",
-    text: "Apramit is a Lead Product Designer based in Bhubaneswar, India, with 12+ years across enterprise SaaS, AI-driven interfaces and data-intensive dashboards, in fintech, gaming and agri-tech. His one-liner: he turns complex systems into intuitive, scalable products that improve clarity, speed and decision-making. He specializes in complex workflow simplification, dashboard and analytics UX, AI product experiences, and design systems.",
+    text: "Apramit is an AI Product Designer based in Bhubaneswar, India, with 12+ years across enterprise SaaS, AI-driven interfaces and data-intensive dashboards, in fintech, gaming and agri-tech. His one-liner: he turns complex systems into intuitive, scalable products that improve clarity, speed and decision-making. He specializes in complex workflow simplification, dashboard and analytics UX, AI product experiences, and design systems.",
     source: {"label":"Apramit's resume","href":"/assets/Apramit-Pradhan-Resume.pdf"},
     prompts: [
       { label: "His process", key: "design-process" },
