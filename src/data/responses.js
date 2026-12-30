@@ -340,7 +340,7 @@ export const responseMap = {
   },
   greeting: {
     type: "text",
-    text: "Hi, I'm Arka, Apramit's portfolio guide. Ask me about his projects, process or experience, or tap a prompt below. In a hurry? Recruiter mode gives you the 90-second version.",
+    text: "Hi, I'm Arka, Apramit's portfolio guide. Ask me about his projects, process or experience, or tap a prompt below.",
     prompts: [
       { label: "Best project", key: "best-project" },
       { label: "About Apramit", key: "about-me" },

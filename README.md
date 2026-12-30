@@ -1,7 +1,14 @@
 # Apramit Portfolio
 
-This project now runs as a Vite + React app with Tailwind-based enhancements layered over the
-existing portfolio markup.
+A Vite + React app. The front end is Skein: four screens that all come out of one orb.
+
+- `src/skein/stage.jsx`: the screens, their addresses and the movement between them
+- `src/skein/chat.jsx`, `case-study.jsx`, `pieces.jsx`, `orb.js`: what each screen is made of
+- `src/styles/skein.css`: colours, type and layout
+- `src/data/`: every word, number and answer. Edit content here
+- `api/chat.js`: the Gemini fallback for questions with no prepared answer
+
+`classic.html` is the previous portfolio and keeps its own code in `legacy/` and `src/pages/home-page.jsx`.
 
 ## Start local server
 
