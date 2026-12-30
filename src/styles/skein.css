@@ -126,11 +126,32 @@ img, video {
   padding: 0 20px;
 }
 .sk-home-lead {
-  margin-top: 10px;
+  max-width: 600px;
+  text-wrap: balance;
+  margin: 10px auto 0;
   font-size: 19px;
   line-height: 1.4;
   color: var(--ink-soft);
   text-align: center;
+}
+.sk-highlights {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  list-style: none;
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.sk-highlights li {
+  padding: 0 20px;
+}
+.sk-highlights li + li {
+  border-left: 1px solid var(--line);
+}
+.sk-highlights strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .sk-options {
   width: 100%;
@@ -1218,6 +1239,23 @@ img, video {
   .sk-cases-lead,
   .sk-project-lead {
     font-size: 17px;
+  }
+  .sk-highlights {
+    margin: 18px auto 0;
+    max-width: 440px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 13px;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .sk-highlights li {
+    padding: 0 6px;
+  }
+  .sk-highlights strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 18px;
   }
   .sk-options {
     margin-top: 28px;

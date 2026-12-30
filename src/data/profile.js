@@ -21,8 +21,14 @@ export const profile = {
   },
   greeting: {
     title: "Hi, I'm Apramit.",
+    lead: "AI Product Designer with 12+ years of experience simplifying complex workflows for enterprise teams.",
     body: `AI Product Designer with 12+ years turning complex systems into clear, scalable products across AI, enterprise SaaS and data-heavy dashboards. Ask ${AGENT}, my portfolio guide, anything about my work.`,
   },
+  highlights: [
+    { value: "1M+", label: "Wave 2 downloads" },
+    { value: "4", label: "paying gyms on Fitlyn" },
+    { value: "5+", label: "people led and mentored" },
+  ],
   recruiterSummary: {
     intro: "No fluff — here's the scan-friendly version.",
     bullets: [

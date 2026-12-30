@@ -864,7 +864,14 @@ export class Stage extends Component {
         {on("home") && (
           <div ref={r.home} className="sk-view sk-home">
             <h1 className="sk-display sk-out">{profile.greeting.title.replace(/\.$/, "").replace("'", "’")}</h1>
-            <p className="sk-home-lead sk-out">What would you like to see?</p>
+            <div className="sk-out">
+              <p className="sk-home-lead">{profile.greeting.lead}</p>
+              <ul className="sk-highlights">
+                {profile.highlights.map(({ value, label }) => (
+                  <li key={label}><strong>{value}</strong> {label}</li>
+                ))}
+              </ul>
+            </div>
             <nav aria-label="Portfolio" className="sk-options">
               <OptionPill
                 innerRef={r.btnCases}
