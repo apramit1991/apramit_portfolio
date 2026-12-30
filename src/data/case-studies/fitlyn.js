@@ -12,22 +12,18 @@ export const fitlyn = {
   ],
   "metrics": [
     {
-      "value": "40%",
-      "label": "Less manual work"
+      "value": "4",
+      "label": "Paying gyms"
     },
     {
-      "value": "25%",
-      "label": "Increase in renewals"
-    },
-    {
-      "value": "60%",
-      "label": "Faster reporting"
+      "value": "6",
+      "label": "Core screens designed"
     }
   ],
   "heroImage": "/assets/fitlyn/desktop-mock.png",
   "heroImageAlt": "Fitlyn desktop dashboard mockup",
   "valueProp": "An action-first gym ERP that turns scattered manual operations into one system for dues, renewals, communication, and reporting.",
-  "summary": "Fitlyn is a gym operations platform I designed end-to-end for Indian gym owners still running dues, renewals, communication, and reporting across registers, Excel, WhatsApp, and memory. I turned that fragmented reality into an action-first product system — and the direction converted 4 gym clients into paying customers.",
+  "summary": "Fitlyn is a gym operations platform I designed end-to-end for Indian gym owners still running dues, renewals, communication, and reporting across registers, Excel, WhatsApp, and memory. I turned that fragmented reality into an action-first product system — and 4 gyms became paying customers.",
   "metadata": {
     "role": "End-to-end UX / Product Designer",
     "platform": "Web application",
@@ -48,10 +44,8 @@ export const fitlyn = {
       "Used AI (ChatGPT, Claude, UX Pilot, Lovable) for fast exploration, then filtered with business logic and usability judgment"
     ],
     "impact": [
-      "40% less manual work",
-      "25% increase in renewals",
-      "60% faster reporting",
-      "4 gym clients converted into paying customers"
+      "4 gyms became paying customers",
+      "Dues, renewals, reminders and payments brought into one system"
     ],
     "learned": "AI accelerates exploration, but product direction still depends on user context, business priority, and human judgment — the most usable direction beats the most elaborate one."
   },
@@ -89,7 +83,7 @@ export const fitlyn = {
             {
               "heading": "Outcome",
               "items": [
-                "Product-ready screens grounded in operational usability — and 4 gym clients converted into paying customers."
+                "Product-ready screens grounded in operational usability — and 4 gyms became paying customers."
               ]
             }
           ]
@@ -201,8 +195,8 @@ export const fitlyn = {
         {
           "type": "image",
           "src": "/assets/fitlyn/ia.png",
-          "alt": "Fitlyn information architecture diagram showing branches for dashboard, members, plans, payments, reports, attendance, store, messaging, and settings",
-          "caption": "IA optimized around daily operations: dashboard first for monitoring, then members, plans, payments, attendance, messaging, reports, and settings. Messaging is a parent area so WhatsApp and SMS can scale under one communication system."
+          "alt": "Fitlyn information architecture diagram showing branches for dashboard, leads, members, plans, memberships, payments, reports, attendance, store, and messaging",
+          "caption": "IA optimized around daily operations: dashboard first for monitoring, then leads, members, plans, memberships, payments, reports, attendance, store, and messaging. Messaging is a parent area so WhatsApp and SMS can scale under one communication system."
         }
       ]
     },
@@ -227,8 +221,8 @@ export const fitlyn = {
           "items": [
             {
               "src": "/assets/fitlyn/memberships.PNG",
-              "alt": "Fitlyn member management screen with member records, payment status, and membership validity",
-              "caption": "Member Management — records with operational context: profile, payment status, plan details, and validity in one front-desk workflow."
+              "alt": "Fitlyn memberships screen listing each member with plan, dates, and status",
+              "caption": "Memberships — each member with their plan, dates, and status, so the front desk can spot who has expired."
             },
             {
               "src": "/assets/fitlyn/plans.PNG",
@@ -237,17 +231,17 @@ export const fitlyn = {
             },
             {
               "src": "/assets/fitlyn/payment.PNG",
-              "alt": "Fitlyn payments screen showing payment status and follow-up actions for pending dues",
-              "caption": "Payments — visibility built around follow-up: pending dues, payment history, and collection opportunities surfaced clearly."
+              "alt": "Fitlyn payments screen showing collections, pending dues, and payment history",
+              "caption": "Payments — what has been collected, what is still due, and the full payment history in one place."
             },
             {
               "src": "/assets/fitlyn/messaging.PNG",
-              "alt": "Fitlyn messaging screen showing reminder workflow and communication actions",
+              "alt": "Fitlyn messaging screen with switches for automatic WhatsApp reminders",
               "caption": "Messaging — communication as a workflow: reminders and follow-ups become repeatable and trackable instead of scattered WhatsApp threads."
             },
             {
               "src": "/assets/fitlyn/reports.PNG",
-              "alt": "Fitlyn reports screen showing collections, attendance, and business reporting",
+              "alt": "Fitlyn reports screen showing revenue, outstanding dues, and member status",
               "caption": "Reports — owner-level visibility without overwhelm: readable, scannable, and deliberately secondary to daily operational action."
             }
           ]
@@ -266,16 +260,14 @@ export const fitlyn = {
             {
               "heading": "User impact",
               "items": [
-                "40% less manual work for owners and staff",
-                "60% faster reporting",
-                "Pending dues and expiring memberships became easier to identify and act on"
+                "Pending dues and expiring memberships are visible from the first screen",
+                "Reminders for renewals and dues can go out automatically instead of from memory"
               ]
             },
             {
               "heading": "Business impact",
               "items": [
-                "25% increase in renewals",
-                "4 gym clients converted into paying customers"
+                "4 gyms became paying customers"
               ]
             },
             {
@@ -289,7 +281,7 @@ export const fitlyn = {
         },
         {
           "type": "text",
-          "body": "Fitlyn was not just evaluated as a design exercise. The workflow clarity, demo experience, and action-first structure helped validate the product with real gym operators — and converting 4 gym clients into paying customers confirmed that the design approach addressed genuine day-to-day business pain, not just screen polish. UX value translated into commercial confidence."
+          "body": "Fitlyn was not just evaluated as a design exercise. The workflow clarity, demo experience, and action-first structure helped validate the product with real gym operators — and 4 gyms chose to pay for it. I have not measured time saved or renewal rates yet; those are the numbers I would track next."
         }
       ]
     },

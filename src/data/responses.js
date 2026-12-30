@@ -8,7 +8,7 @@ export const responseMap = {
   "best-project": {
     type: "case-study",
     projectIds: ["fitlyn"],
-    text: "Fitlyn, a gym ERP he designed end to end, from problem discovery through implementation alignment. It's his clearest proof that design drives revenue: the action-first platform converted 4 gym clients into paying customers. It's also where he built his AI-assisted design workflow. Here's the case study.",
+    text: "Fitlyn, a gym ERP he designed end to end, from problem discovery through implementation alignment. The clearest signal it worked: 4 gyms became paying customers. It's also where he built his AI-assisted design workflow. Here's the case study.",
     prompts: [
       { label: "How did he research it?", key: "fitlyn-research" },
       { label: "Show me the screens", key: "fitlyn-screens" },
@@ -22,7 +22,7 @@ export const responseMap = {
       { src: "/assets/fitlyn/persona-owner.png", caption: "Gym owner persona" },
       { src: "/assets/fitlyn/ia.png", caption: "Information architecture" },
     ],
-    text: "Indian gym owners were running operations across registers, Excel, WhatsApp and memory, but the real problem was not knowing what needed action today. He mapped five breakdowns: membership tracking chaos, payment follow-ups, renewal leakage, scattered communication and zero reporting visibility. Then he ran three iteration studies, on action-first visibility, navigation structure, and AI usage versus product judgment.",
+    text: "Indian gym owners were running operations across registers, Excel, WhatsApp and memory, but the real problem was not knowing what needed action today. He mapped five breakdowns: membership tracking chaos, payment follow-ups, renewal leakage, scattered communication and zero reporting visibility. Those findings shaped his calls on action-first visibility, navigation, and where AI should stop and product judgment take over.",
     source: {"label":"Fitlyn case study · Research","href":"/case-studies/fitlyn#research"},
     prompts: [
       { label: "Show me the screens", key: "fitlyn-screens" },
@@ -35,13 +35,13 @@ export const responseMap = {
     type: "gallery",
     gallery: [
       { src: "/assets/fitlyn/dashboard.PNG", caption: "Dashboard — action-first command center" },
-      { src: "/assets/fitlyn/memberships.PNG", caption: "Member Management" },
+      { src: "/assets/fitlyn/memberships.PNG", caption: "Memberships" },
       { src: "/assets/fitlyn/plans.PNG", caption: "Membership Plans" },
       { src: "/assets/fitlyn/payment.PNG", caption: "Payments" },
       { src: "/assets/fitlyn/messaging.PNG", caption: "Messaging" },
       { src: "/assets/fitlyn/reports.PNG", caption: "Reports" },
     ],
-    text: "Six final screens, all built around one principle: show what needs action today. The Dashboard is an action-first command center; Member Management, Plans, Payments, Messaging and Reports each close a specific operational gap he found in discovery.",
+    text: "Six final screens, all built around one principle: show what needs action today. The Dashboard is an action-first command center; Memberships, Plans, Payments, Messaging and Reports each close a specific operational gap he found in discovery.",
     source: {"label":"Fitlyn case study · Solution","href":"/case-studies/fitlyn#solution"},
     prompts: [
       { label: "What was the impact?", key: "fitlyn-impact" },
@@ -53,11 +53,10 @@ export const responseMap = {
   "fitlyn-impact": {
     type: "metrics",
     metrics: [
-      { value: "40%", label: "Less manual work" },
-      { value: "25%", label: "Increase in renewals" },
-      { value: "60%", label: "Faster reporting" },
+      { value: "4", label: "Paying gyms" },
+      { value: "6", label: "Core screens designed" },
     ],
-    text: "Fitlyn changed how gyms run day to day: owners got operational clarity and revenue visibility instead of memory and spreadsheets. The clearest signal it worked: 4 gym clients converted to paying customers.",
+    text: "Fitlyn puts dues, renewals and reminders in one place instead of memory and spreadsheets. The clearest signal it worked: 4 gyms became paying customers. Time saved and renewal rates haven't been measured yet.",
     source: {"label":"Fitlyn case study · Impact","href":"/case-studies/fitlyn#impact"},
     prompts: [
       { label: "Next: Trade Up", key: "tradeup" },
@@ -69,7 +68,7 @@ export const responseMap = {
   tradeup: {
     type: "case-study",
     projectIds: ["tradeup"],
-    text: "Trade Up is an action-driven mobile trading experience he designed to simplify onboarding, portfolio visibility and decision-making. The core tension was making markets easier to read without reducing depth: speed mattered, but trust mattered more in the moments before action. It's live across 150+ brokerages.",
+    text: "Trade Up is his later redesign of Wave 2, a trading app he worked on that reached 1M+ downloads. It aims to simplify onboarding, portfolio visibility and decision-making. The core tension was making markets easier to read without reducing depth: speed mattered, but trust mattered more in the moments before action.",
     prompts: [
       { label: "How did he approach it?", key: "tradeup-process" },
       { label: "Show me the screens", key: "tradeup-screens" },
@@ -81,9 +80,9 @@ export const responseMap = {
     type: "gallery",
     gallery: [
       { src: "/assets/tradeup-case/aarav-persona.PNG", caption: "Aarav — retail investor persona" },
-      { src: "/assets/tradeup-case/quote.png", caption: "The user quote that anchored the design" },
+      { src: "/assets/tradeup-case/quote.png", caption: "Quote screen" },
     ],
-    text: "He started with research around one retail investor, Aarav, whose words shaped everything: \"I want to feel in control, but not overwhelmed.\" From there: flow definition, screen refinement, then validation and UAT. The two solutions he's proudest of are Quick Trade Mode, which gets you from intent to trade in 2 steps, and Smart Alerts.",
+    text: "He started with research, and one investor's words shaped everything: \"I want to feel in control, but not overwhelmed.\" Aarav is the persona he built from it. From there: flow definition, screen refinement, then testing. The two solutions he's proudest of are Quick Trade Mode, which gets you from intent to trade in 2 steps, and Smart Alerts.",
     source: {"label":"Trade Up case study · Research","href":"/case-studies/tradeup#research"},
     prompts: [
       { label: "Show me the screens", key: "tradeup-screens" },
@@ -121,7 +120,7 @@ export const responseMap = {
   },
   "vow-approach": {
     type: "text",
-    text: "He paired the chat with a live side panel so the plan or strategy is always visible, built a reusable widget system in M3 so M4 shipped with no new widgets, and made autonomy a setting the advertiser owns (Manual, Auto-undo or Auto-apply) with hard limits and a kill switch. Every change lands in one change log, badged Manual, Recommendation or Automatic, with the approver's name. He designed it mostly in Claude Design as interactive prototypes, so stakeholders reviewed behaviour, not static frames. It's still in beta (launch is scheduled for June 2027), so he reports scope rather than invented metrics.",
+    text: "He paired the chat with a live side panel so the plan or strategy is always visible, built a reusable widget system in M3 so M4 shipped with no new widgets, and made autonomy a setting the advertiser owns (Manual, Auto-undo or Auto-apply) with hard limits and a kill switch. Every change lands in one change log, badged Manual, Recommendation or Automatic, with the approver's name. He designed it mostly in Claude Design as interactive prototypes, so stakeholders reviewed behaviour, not static frames. It's still in beta (launch is scheduled for June 2027), so the case study reports scope, not results.",
     source: {"label":"VOW Agent case study · Design decisions","href":"/case-studies/vow#decisions"},
     prompts: [
       { label: "His AI design POV", key: "ai-experience" },
@@ -155,7 +154,7 @@ export const responseMap = {
   },
   "design-process": {
     type: "text",
-    text: "Every case study follows the same six phases: Problem Discovery → UX Strategy → Information Architecture → Prototype & Exploration → Validation & Iteration → Implementation Alignment. It isn't a borrowed framework; it's how Fitlyn and Trade Up actually ran. The constant: start with what users need to act on, validate with real iteration studies, and stay involved through build.",
+    text: "Every case study follows the same six phases: Problem Discovery → UX Strategy → Information Architecture → Prototype & Exploration → Validation & Iteration → Implementation Alignment. It isn't a borrowed framework; it's how Fitlyn and Trade Up actually ran. The constant: start with what users need to act on, refine with feedback, and stay involved through build.",
     prompts: [
       { label: "Fitlyn research", key: "fitlyn-research" },
       { label: "Trade Up process", key: "tradeup-process" },
@@ -165,7 +164,7 @@ export const responseMap = {
   },
   "ai-experience": {
     type: "text",
-    text: "AI is his strongest differentiator, on both sides of the work. Designing AI products: on VOW Agent, an AI agent for CTV advertising, he made autonomy a setting the advertiser owns (Manual, Auto-undo or Auto-apply) with hard limits, a kill switch and one change log, so every agent action is visible, explained, attributed and reversible. Designing with AI: on Fitlyn he ran an AI workflow toolkit (ChatGPT, Claude, UX Pilot, Lovable) and studied where AI speeds things up and where product judgment must lead. His bar: usable, explainable, grounded in real workflow needs.",
+    text: "AI is his strongest differentiator, on both sides of the work. Designing AI products: on VOW Agent, an AI agent for CTV advertising, he made autonomy a setting the advertiser owns (Manual, Auto-undo or Auto-apply) with hard limits, a kill switch and one change log, so every agent action is visible, explained and attributed, and the buyer can always stop it. Designing with AI: on Fitlyn he ran an AI workflow toolkit (ChatGPT, Claude, UX Pilot, Lovable) and studied where AI speeds things up and where product judgment must lead. His bar: usable, explainable, grounded in real workflow needs.",
     source: {"label":"VOW Agent case study · Design decisions","href":"/case-studies/vow#decisions"},
     prompts: [
       { label: "VOW Agent case study", key: "vow" },
@@ -192,7 +191,7 @@ export const responseMap = {
       { value: "4.2/5", label: "Play Store rating" },
       { value: "3+", label: "Complex domains" },
     ],
-    text: "Three reasons. He ships outcomes, not screens: 1M+ downloads, 4 paying B2B clients, measurable workflow gains. He specializes where it's hardest: complex workflows, dashboards, AI product UX and design systems. And people who've worked with him say it best: \"an innate ability to take complex concepts and translate them into clean, intuitive, user-friendly designs\" (Sharwan Singh, Products @ Sapiens).",
+    text: "Three reasons. His work gets used: Wave 2, a trading app he worked on, passed 1M+ downloads, and 4 gyms pay for Fitlyn. He specializes where it's hardest: complex workflows, dashboards, AI product UX and design systems. And people who've worked with him say it best: \"an innate ability to take complex concepts and translate them into clean, intuitive, user-friendly designs\" (Sharwan Singh, Products @ Sapiens).",
     prompts: [
       { label: "Recruiter mode ⚡", key: "recruiter-summary" },
       { label: "Testimonials", key: "testimonials" },
@@ -330,7 +329,7 @@ export const responseMap = {
   },
   tools: {
     type: "text",
-    text: "Figma is home base for design, prototyping and dev handoff, with Adobe XD from earlier work. He uses an AI workflow toolkit (ChatGPT, Claude, UX Pilot, Lovable) where it genuinely speeds things up, and he's deliberate about where product judgment has to lead instead. Underneath is a front-end background (HTML/CSS/JS) that keeps his prototypes realistic and his handoffs buildable. Methods: workflow mapping, persona and IA work, iteration studies, and validation and UAT, all visible in the case studies.",
+    text: "Figma is home base for design, prototyping and dev handoff, with Adobe XD from earlier work. He uses an AI workflow toolkit (ChatGPT, Claude, UX Pilot, Lovable) where it genuinely speeds things up, and he's deliberate about where product judgment has to lead instead. Underneath is a front-end background (HTML/CSS/JS) that keeps his prototypes realistic and his handoffs buildable. Methods: workflow mapping, persona and IA work, prototyping and testing, all visible in the case studies.",
     prompts: [
       { label: "How he uses AI", key: "ai-experience" },
       { label: "His process", key: "design-process" },

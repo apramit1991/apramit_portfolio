@@ -525,6 +525,11 @@ img, video {
   border-radius: 26px;
   background: var(--surface);
 }
+.sk-blocks .sk-insight h4 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--accent);
+}
 .sk-insight-finding {
   font-size: 18px;
   font-weight: 500;

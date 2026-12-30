@@ -28,9 +28,8 @@ export const projects = [
       "An action-first platform to simplify dues, renewals, communication, and reporting — using real user insights and AI-assisted workflows.",
     tags: ["B2B SaaS", "Product UX", "AI Workflows"],
     metrics: [
-      { value: "40%", label: "Less manual work" },
-      { value: "25%", label: "Increase in renewals" },
-      { value: "60%", label: "Faster reporting" },
+      { value: "4", label: "Paying gyms" },
+      { value: "6", label: "Core screens designed" },
     ],
     url: "/case-studies/fitlyn",
     ctaLabel: "Read the case study",
@@ -43,17 +42,17 @@ export const projects = [
     eyebrow: "Fintech · Mobile Product · UX Strategy",
     subtitle: "Mobile trading, redesigned for confidence",
     description:
-      "An action-driven mobile trading experience to simplify onboarding, portfolio visibility, and decision-making.",
+      "A later redesign of Wave 2, a trading app with 1M+ downloads, to simplify onboarding, portfolio visibility, and decision-making.",
     tags: ["Fintech", "Mobile Product", "UX Strategy"],
     metrics: [
-      { value: "1M+", label: "Downloads" },
-      { value: "4.2/5", label: "Play Store rating" },
-      { value: "35%", label: "Faster onboarding" },
+      { value: "2", label: "Steps to place a trade" },
+      { value: "1M+", label: "Downloads of the original app, Wave 2" },
+      { value: "4.2/5", label: "Play Store rating of the original app" },
     ],
     url: "/case-studies/tradeup",
     ctaLabel: "Read the case study",
     image: "/assets/tradeup-case/hero-trade-desk.webp",
-    imageAlt: "Trade Up mobile trading app mockup",
+    imageAlt: "A hand holding a phone with a trading app open",
   },
 ];
 

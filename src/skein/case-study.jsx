@@ -79,6 +79,7 @@ function Block({ block }) {
     case "insight":
       return (
         <div className="sk-insight">
+          {block.title && <h4>{block.title}</h4>}
           <p className="sk-insight-finding">{block.finding}</p>
           {block.implication && <p>{block.implication}</p>}
         </div>
@@ -92,6 +93,7 @@ function Block({ block }) {
         <figure className="sk-quote">
           <blockquote>“{block.text}”</blockquote>
           {block.attribution && <figcaption>{block.attribution}</figcaption>}
+          {block.context && <p>{block.context}</p>}
         </figure>
       );
     case "outcomes":
@@ -161,13 +163,14 @@ export function CaseStudy({ study, next, upLabel, onUp, onNext, refs }) {
           <h2>Summary</h2>
           <div className="sk-blocks">
             <p>{study.summary}</p>
-            {study.metadata?.responsibilities?.length > 0 && (
-              <ul className="sk-list">
-                {study.metadata.responsibilities.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            )}
+            <h4>Key decisions</h4>
+            <ul className="sk-list">
+              {study.recruiterSummary.keyDecisions.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+            <h4>What I learned</h4>
+            <p>{study.recruiterSummary.learned}</p>
           </div>
         </section>
 

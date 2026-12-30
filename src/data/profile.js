@@ -30,7 +30,7 @@ export const profile = {
       "12+ years — enterprise SaaS, AI-driven interfaces, data-intensive dashboards",
       "Domains: fintech, gaming, agri-tech — plus CTV advertising and fitness operations",
       "Shipped at scale: Wave 2 trading app — 1M+ downloads, 4.2/5 Play Store, 150+ brokerages",
-      "Fitlyn (Gym ERP): 40% less manual work · 25% more renewals · 4 clients converted to paying customers",
+      "Fitlyn (Gym ERP): action-first dues, renewals and reminders · 4 gyms became paying customers",
       "VOW Agent (CTV AdTech, in beta, launching June 2027): AI agent for planning and optimising campaigns · 4 milestones · 16+ journeys · advertiser-controlled autonomy",
       "Specializations: complex workflow simplification · dashboard & analytics UX · AI product experiences · design systems & team alignment",
       "Tools: Figma, Adobe XD, AI workflow tools (Claude Design, ChatGPT, Claude, UX Pilot, Lovable) · front-end background (HTML/CSS/JS)",

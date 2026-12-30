@@ -215,7 +215,7 @@ export const vow = {
         },
         {
           type: "text",
-          body: "VOW already had an optimisation framework with three levels and a rulebook of what the agent may change and by how much. I mapped each M4 journey to that framework and ran a gap analysis against what M2 and M3 already had. Most of what M4 needed (pacing panels, recommendation cards, the strategy rail) already existed. The gaps were autonomy settings, a change log and guardrails.",
+          body: "VOW already had an optimisation framework with three levels and a rulebook of what the agent may change and by how much. I mapped each M4 journey to that framework and ran a gap analysis against what M2 and M3 already had. Most of what M4 needed (pacing panels, recommendation cards, the strategy rail) already existed. The gaps were autonomy settings, a change log and guardrails, and I built those from the existing cards and panels too.",
         },
         {
           type: "outcomes",
@@ -459,7 +459,7 @@ export const vow = {
       blocks: [
         {
           type: "text",
-          body: "VOW Agent was built from these journeys and is now in beta testing, with launch scheduled for June 2027. There is no live usage data yet, and I have not invented any. The impact so far is in scope, clarity and decisions made.",
+          body: "VOW Agent was built from these journeys and is now in beta testing, with launch scheduled for June 2027. There is no live usage data yet. The impact so far is in scope, clarity and decisions made.",
         },
         {
           type: "outcomes",
@@ -500,7 +500,7 @@ export const vow = {
       blocks: [
         {
           type: "text",
-          body: "The most useful thing I designed was not a screen but a rule: every agent action must be visible, explained, attributed and reversible. Once that held, autonomy stopped being scary and became a setting.",
+          body: "The most useful thing I designed was not a screen but a rule: every agent action must be visible, explained and attributed, and the buyer can always stop it. Once that held, autonomy stopped being scary and became a setting.",
         },
         {
           type: "text",
